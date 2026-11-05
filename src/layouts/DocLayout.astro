@@ -1,0 +1,62 @@
+---
+/**
+ * Guide and reference pages: breadcrumbs, the title, an intro line, then a single reading column.
+ * No "updated on" date: the owner prefers pages without one.
+ */
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { pagePath, type Crumb, type JsonLdNode } from '../lib/seo';
+
+interface Props {
+  /** The <title>; also the H1 unless `heading` is given. */
+  title: string;
+  /** A shorter H1 when the title carries extra search words. */
+  heading?: string;
+  description: string;
+  /** Breadcrumb name for this page, when the H1 is too long for the trail. */
+  crumb?: string;
+  noindex?: boolean;
+  schema?: readonly JsonLdNode[];
+  /** Pages that hold a tool use the full width; reading pages stay narrow. */
+  wide?: boolean;
+}
+
+const {
+  title,
+  heading = title,
+  description,
+  crumb = heading,
+  noindex,
+  schema = [],
+  wide = false,
+} = Astro.props;
+
+const path = pagePath(Astro.url.pathname);
+const breadcrumbs: Crumb[] = [
+  { name: 'Startseite', path: '/' },
+  { name: crumb, path },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  noindex={noindex}
+  breadcrumbs={breadcrumbs}
+  schema={schema}
+>
+  <article class:list={['mx-auto px-4 pt-8 sm:pt-12', wide ? 'max-w-3xl' : 'max-w-2xl']}>
+    <Breadcrumbs crumbs={breadcrumbs} />
+    <h1 class="mt-4 text-4xl sm:text-5xl">{heading}</h1>
+    <p class="mt-4 text-lg text-ink-2">{description}</p>
+    {/* A tool (the sizer, a converter) sits outside the prose styles, which would restyle it. */}
+    {Astro.slots.has('tool') && (
+      <div class="mt-8">
+        <slot name="tool" />
+      </div>
+    )}
+    <div class="prose-pt mt-8">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>

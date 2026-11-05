@@ -1,0 +1,69 @@
+---
+import DocLayout from '../layouts/DocLayout.astro';
+import SupportLink from '../components/SupportLink.astro';
+import { SITE } from '../config/site';
+---
+
+<DocLayout
+  title="Über uns"
+  heading="Über das Projekt"
+  description="Ein kostenloser, unabhängiger Ringgrößenmesser für den Browser: ohne Anmeldung, ohne App und ohne Abo."
+  crumb="Über das Projekt"
+>
+  <h2>Worum es geht</h2>
+  <p>
+    {SITE.name} ist ein kostenloses Werkzeug, mit dem du deine Ringgröße zu Hause bestimmst: auf dem
+    Bildschirm von Handy oder Computer, mit einem Papierstreifen oder mit einer Vorlage zum
+    Ausdrucken. Es läuft im Browser, ohne Installation und ohne Konto.
+  </p>
+
+  <h2>Warum es das gibt</h2>
+  <p>
+    Wer nach „Ringgröße messen“ sucht, landet oft bei Apps mit Anmeldung, Werbung oder Abo, oder auf
+    Shop-Seiten, die vor allem verkaufen wollen. Dazu kommt ein Problem, das viele erst nach dem
+    Kauf bemerken: Die Zahlen sind nicht überall gleich. Mal steht 54 da, mal 17, mal 14. Diese
+    Seite misst kostenlos und zeigt dir die Größe in Millimetern, die in jeder Tabelle gilt.
+  </p>
+
+  <h2>Wie wir auf Genauigkeit achten</h2>
+  <ul>
+    <li>
+      Die Umrechnungen beruhen auf nachprüfbaren Quellen: der internationalen Norm ISO 8653, den
+      Größentabellen von Juwelieren, der britischen Norm BS 6820 und den amerikanischen Tabellen.
+      Jede Umrechnung wird automatisch mit veröffentlichten Werten abgeglichen.
+    </li>
+    <li>
+      Eine Bankkarte misst 85,60 × 53,98 mm (Norm ISO/IEC 7810 ID-1). Die 1-Euro-Münze hat laut
+      Europäischer Kommission einen Durchmesser von 23,25 mm, die 1-Franken-Münze laut Swissmint
+      23,20 mm.
+    </li>
+    <li>
+      Wo sich etwas nicht eindeutig belegen lässt, sagen wir das, etwa bei der{' '}
+      <a href="/durchmesser-oder-umfang">Schweizer Skala</a>, die nicht jeder Juwelier verwendet.
+    </li>
+  </ul>
+
+  <h2 id="unabhaengig">Unabhängig</h2>
+  <p>
+    Die Seite verkauft keinen Schmuck und bekommt von keinem Juwelier Geld dafür, genannt zu werden.
+    Juweliere tauchen hier nur auf, um zu zeigen, welche Zählweise sie verwenden. Sollten wir einmal
+    Partnerlinks zu Shops aufnehmen, sind sie deutlich gekennzeichnet und ändern nie das
+    Messergebnis.
+  </p>
+
+  <h2 id="unterstuetzen">Unterstützen</h2>
+  <p>
+    Wenn dir das Tool den Weg zum Juwelier erspart hat, kannst du mit einem Kaffee helfen. Das
+    bezahlt die Domain und die Zeit, die Tabellen aktuell zu halten.
+  </p>
+  <p>
+    <SupportLink />
+  </p>
+
+  <h2>Kontakt</h2>
+  <p>
+    Du hast einen Fehler oder eine abweichende Tabelle gefunden oder eine Idee? Schreib uns über die
+    Seite <a href="/kontakt">Kontakt</a>. Wer hinter der Seite steht, erfährst du im{' '}
+    <a href="/impressum">Impressum</a>.
+  </p>
+</DocLayout>

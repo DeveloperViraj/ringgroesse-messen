@@ -1,0 +1,124 @@
+---
+import { Icon } from 'astro-icon/components';
+import DocLayout from '../layouts/DocLayout.astro';
+import FaqList from '../components/FaqList.astro';
+import ToolCta from '../components/ToolCta.astro';
+import { absolute, faqPage, type Faq } from '../lib/seo';
+import { PRINT_SIZE_FROM, PRINT_SIZE_TO } from '../lib/printable';
+
+const title = 'Ringmaßband zum Ausdrucken: kostenlose Schablone als PDF';
+const description = `Ringmaßband und Ringgrößen-Schablone als kostenloses PDF: Kreise für Größe ${PRINT_SIZE_FROM} bis ${PRINT_SIZE_TO}, Maßband für den Finger und Prüflineal. In Originalgröße drucken und messen.`;
+
+const faqs: Faq[] = [
+  {
+    q: 'Ist das Ringmaßband zum Ausdrucken genau?',
+    a: 'Ja, wenn das Blatt in Originalgröße aus dem Drucker kommt. Deshalb enthält das PDF einen Kartenumriss und ein 10-cm-Lineal: Passt die Karte genau und misst das Lineal 10 cm, stimmen auch Kreise und Maßband.',
+  },
+  {
+    q: 'Kann ich auf Letter statt A4 drucken?',
+    a: 'Ja. Alles liegt in dem Bereich, der auf beide Papierformate passt. Wichtig ist nur, mit 100 % zu drucken, ohne „An Seite anpassen“.',
+  },
+  {
+    q: 'Welche Größen zeigt die Schablone?',
+    a: `Die deutschen Größen, also den Innenumfang in Millimetern: Kreise von ${PRINT_SIZE_FROM} bis ${PRINT_SIZE_TO}, jeweils mit dem Innendurchmesser darunter. Das Maßband für den Finger reicht von 45 bis 75.`,
+  },
+  {
+    q: 'Ich habe keinen Drucker. Was nun?',
+    a: 'Nimm den Ringgrößenmesser auf dem Handy-Bildschirm: Du kalibrierst mit einer Bankkarte oder einer 1-Euro-Münze und misst den Ring oder den Finger, ganz ohne Papier.',
+  },
+];
+---
+
+<DocLayout
+  title={title}
+  heading="Ringmaßband zum Ausdrucken"
+  description={description}
+  schema={[faqPage(absolute('/ringmassband-zum-ausdrucken'), faqs)]}
+>
+  <div slot="tool" class="download">
+    <div class="min-w-0">
+      <p class="font-display text-xl font-semibold text-ink">Ringmaßband und Schablone als PDF</p>
+      <p class="mt-1 text-sm text-ink-2">
+        1 Seite A4 · Kreise für Größe {PRINT_SIZE_FROM} bis {PRINT_SIZE_TO} · Maßband für den Finger
+        · Lineal und Kartenumriss zum Prüfen
+      </p>
+    </div>
+    <a
+      href="/ringmassband-zum-ausdrucken.pdf"
+      download="ringmassband.pdf"
+      class="btn btn-solid shrink-0"
+    >
+      <Icon name="lucide:download" class="size-5" aria-hidden="true" />
+      PDF herunterladen
+    </a>
+  </div>
+
+  <h2>So druckst du in Originalgröße</h2>
+  <ol>
+    <li>Öffne das PDF und wähl Drucken.</li>
+    <li>
+      Such im Druckfenster nach <strong>Skalierung</strong> oder <strong>Größe</strong> und wähl{' '}
+      <strong>100 %</strong> oder <strong>Tatsächliche Größe</strong>.
+    </li>
+    <li>
+      Schalte <strong>An Seite anpassen</strong> oder <strong>An Druckbereich anpassen</strong> aus,
+      falls es angeboten wird. Diese Option verkleinert alles ein wenig und verfälscht die Messung.
+    </li>
+  </ol>
+
+  <h2>Vor dem Messen prüfen</h2>
+  <p>
+    Dafür ist der obere Teil des Blatts da. Leg eine Bank- oder Kreditkarte auf den Umriss: Sie muss
+    die Linie genau abdecken. Miss dann das gedruckte Lineal mit einem echten Lineal nach: Es muss
+    genau 10 cm lang sein. Steht die Karte über oder fehlt etwas, oder misst das Lineal nicht 10 cm,
+    hat der Drucker skaliert. Druck dann noch einmal mit 100 %, bevor du den Kreisen vertraust.
+  </p>
+
+  <h2>Mit einem Ring, der passt</h2>
+  <p>
+    Leg den Ring nacheinander auf die Kreise. Richtig ist der Kreis, dessen Linie genau an der
+    Innenkante des Rings liegt: Innen blitzt die Linie nicht hervor, und unter dem Metall
+    verschwindet sie auch nicht. Jeder Kreis trägt die Größe und darunter den Innendurchmesser in
+    Millimetern. Liegst du zwischen zwei Kreisen, nimm den größeren.
+  </p>
+
+  <h2>Am Finger, mit dem Maßband</h2>
+  <p>
+    Schneide das Maßband an der gestrichelten Linie aus und wickle es um den unteren Teil des
+    Fingers, an dem der Ring sitzen soll, die Skala nach außen. Deine Größe liest du dort ab, wo der
+    Anfang des Bands auf die Skala trifft. Das Band hat einen Strich für jede Größe von 45 bis 75
+    und Zahlen bei jeder fünften.
+  </p>
+  <p>
+    Papier dehnt sich nicht und misst deshalb genauer als ein Faden. Miss am Abend mit normal warmen
+    Händen und prüf, ob das Band auch über das Fingergelenk passt.
+  </p>
+
+  <ToolCta
+    title="Keine Lust zu drucken?"
+    text="Der Ringgrößenmesser kann dasselbe am Handy: mit einer Karte kalibrieren und den Ring oder den Finger messen, ohne Papier."
+  />
+
+  <h2>Häufige Fragen</h2>
+  <FaqList faqs={faqs} />
+</DocLayout>
+
+<style>
+  .download {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+    padding: 1.25rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-md);
+  }
+
+  @media (min-width: 640px) {
+    .download {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+  }
+</style>

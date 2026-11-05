@@ -1,0 +1,340 @@
+---
+import DocLayout from '../layouts/DocLayout.astro';
+import FaqList from '../components/FaqList.astro';
+import ToolCta from '../components/ToolCta.astro';
+import { formatMm } from '../lib/format';
+import { absolute, faqPage, webApplication, type Faq } from '../lib/seo';
+import { circumferenceFromUs, sizeFromCircumference } from '../lib/sizes';
+
+const title = 'Ringgröße umrechnen: US, UK und Italien in deutsche Größen';
+const description =
+  'Rechne US-, UK-, italienische und Schweizer Ringgrößen in deutsche Größen um und zurück, mit Innendurchmesser in mm. Mit Tabelle von US- zu deutschen Größen.';
+
+// US sizes people actually buy, converted by the size engine.
+const usRows = [4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12].map(
+  (us) => ({ us, size: sizeFromCircumference(circumferenceFromUs(us)) }),
+);
+const usLabel = (us: number) => (Number.isInteger(us) ? String(us) : `${Math.floor(us)}½`);
+const us7 = sizeFromCircumference(circumferenceFromUs(7));
+
+const faqs: Faq[] = [
+  {
+    q: 'Welche deutsche Ringgröße ist US 7?',
+    a: `US 7 hat einen Innendurchmesser von ${formatMm(us7.diameterMm)} mm und einen Innenumfang von ${formatMm(us7.circumferenceMm)} mm. Das ist die deutsche Größe ${us7.de.size}.`,
+  },
+  {
+    q: 'Ist die französische Ringgröße gleich der deutschen?',
+    a: 'Ja. Frankreich zählt wie Deutschland und Österreich den Innenumfang in Millimetern. Größe 54 in einem französischen Shop ist auch bei uns Größe 54.',
+  },
+  {
+    q: 'Wie rechne ich eine italienische Ringgröße um?',
+    a: 'Zähl 40 dazu. Italien und Spanien zählen nach „Umfang minus 40“: Die italienische 14 hat 54 mm Umfang und ist damit die deutsche Größe 54. Dieselbe Rechnung gilt für die ältere Schweizer Skala.',
+  },
+  {
+    q: 'Und die Größen bei Amazon, AliExpress oder Temu?',
+    a: 'Viele internationale Angebote nennen die US-Größe, aber nicht alle. Schau in die Größentabelle des Angebots. Steht dort der Innendurchmesser in Millimetern, wähl oben „Durchmesser in mm“: Der passt zu jedem System.',
+  },
+];
+---
+
+<DocLayout
+  title={title}
+  heading="Ringgröße umrechnen"
+  description={description}
+  schema={[
+    webApplication({
+      url: absolute('/ringgroesse-umrechnen'),
+      name: 'Ringgrößen-Umrechner',
+      description,
+    }),
+    faqPage(absolute('/ringgroesse-umrechnen'), faqs),
+  ]}
+  wide
+>
+  <div slot="tool" class="conv" data-converter>
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,11rem)] sm:items-end">
+      <label class="block min-w-0">
+        <span class="mb-1.5 block text-sm font-semibold text-ink-2">Größensystem</span>
+        <select class="field" data-conv-system>
+          <option value="us">USA und Kanada</option>
+          <option value="uk">UK und Australien</option>
+          <option value="it">Italien, Spanien, Schweiz (alt)</option>
+          <option value="de">Deutschland, Österreich, Frankreich</option>
+          <option value="diameter">Durchmesser in mm</option>
+        </select>
+      </label>
+      <label class="block min-w-0">
+        <span class="mb-1.5 block text-sm font-semibold text-ink-2">Größe</span>
+        <input type="text" autocomplete="off" class="field" placeholder="7½" data-conv-input />
+      </label>
+    </div>
+    <p class="conv-msg" data-conv-msg aria-live="polite"></p>
+    <div class="conv-out" data-conv-out hidden>
+      <p class="eyebrow">In Deutschland</p>
+      <p class="conv-size">
+        <span class="text-2xl text-ink-2">Größe</span>
+        <span class="num" data-out-size></span>
+      </p>
+      <p class="text-sm text-ink-2" data-out-note></p>
+      <dl class="conv-grid">
+        <div>
+          <dt>Innendurchmesser</dt>
+          <dd class="num" data-out-diameter></dd>
+        </div>
+        <div>
+          <dt>Innenumfang</dt>
+          <dd class="num" data-out-circumference></dd>
+        </div>
+        <div>
+          <dt>USA und Kanada</dt>
+          <dd class="num" data-out-us></dd>
+        </div>
+        <div>
+          <dt>UK und Australien</dt>
+          <dd class="num" data-out-uk></dd>
+        </div>
+        <div>
+          <dt>Italien und Spanien</dt>
+          <dd class="num" data-out-it></dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <p>
+    Alle Systeme beschreiben dasselbe Loch im Ring, nur mit anderen Zahlen. Der Umrechner macht aus
+    jeder Größe zuerst Millimeter und daraus jede andere Größe, mit denselben Formeln wie der{' '}
+    <a href="/#messen">Ringgrößenmesser</a>.
+  </p>
+
+  <h2>US-Ringgrößen in deutsche Größen</h2>
+  <div class="cmp-wrap">
+    <table class="cmp">
+      <thead>
+        <tr>
+          <th scope="col">USA</th>
+          <th scope="col">Innendurchmesser</th>
+          <th scope="col">Deutsche Größe</th>
+          <th scope="col">UK</th>
+        </tr>
+      </thead>
+      <tbody>
+        {usRows.map(({ us, size }) => (
+          <tr>
+            <th scope="row" class="num">
+              {usLabel(us)}
+            </th>
+            <td class="num">{formatMm(size.diameterMm)} mm</td>
+            <td class="num">{size.de.size}</td>
+            <td class="num">≈ {size.uk}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm">
+    Halbe US-Größen landen oft genau zwischen zwei deutschen Größen. Dann zeigt die Tabelle die
+    nächstliegende, und im Zweifel ist die größere die bessere Wahl.
+  </p>
+
+  <h2>So zählt jedes Land</h2>
+  <ul>
+    <li>
+      <strong>Deutschland, Österreich und Frankreich:</strong> Die Größe ist der Innenumfang in
+      Millimetern, wie in der Norm ISO 8653. Größe 54 heißt 54 mm Umfang.
+    </li>
+    <li>
+      <strong>Italien und Spanien:</strong> Umfang minus 40. Die italienische 14 ist die deutsche
+      54.
+    </li>
+    <li>
+      <strong>Schweiz:</strong> Viele Geschäfte nutzen heute den Umfang wie in Deutschland, einige
+      traditionelle Juweliere noch „Umfang minus 40“. Eine Schweizer 14 kann also 54 bedeuten. Mehr
+      dazu im Ratgeber „<a href="/durchmesser-oder-umfang">Durchmesser oder Umfang?</a>“.
+    </li>
+    <li>
+      <strong>USA und Kanada:</strong> Zahlen mit Halben und Vierteln. Jede ganze Größe macht den
+      Ring 0,81 mm weiter im Durchmesser.
+    </li>
+    <li>
+      <strong>Großbritannien, Irland und Australien:</strong> Buchstaben von A bis Z mit halben
+      Buchstaben. Jeder Buchstabe macht den Ring 1,25 mm weiter im Umfang.
+    </li>
+  </ul>
+  <p>
+    Japan, China und Indien haben eigene Tabellen ohne einheitliche Regel. Frag dort nach dem
+    Innendurchmesser in Millimetern und wähl im Umrechner „Durchmesser in mm“.
+  </p>
+
+  <ToolCta title="Du kennst deine Größe noch nicht?" />
+
+  <h2>Häufige Fragen</h2>
+  <FaqList faqs={faqs} />
+</DocLayout>
+
+<script>
+  import { formatMm } from '../lib/format';
+  import { circumferenceFromSystem, sizeFromCircumference, type SizeSystem } from '../lib/sizes';
+
+  const box = document.querySelector<HTMLElement>('[data-converter]');
+  if (box) {
+    const system = box.querySelector<HTMLSelectElement>('[data-conv-system]')!;
+    const input = box.querySelector<HTMLInputElement>('[data-conv-input]')!;
+    const msg = box.querySelector<HTMLElement>('[data-conv-msg]')!;
+    const out = box.querySelector<HTMLElement>('[data-conv-out]')!;
+    const set = (selector: string, text: string) => {
+      box.querySelector<HTMLElement>(selector)!.textContent = text;
+    };
+    const placeholders: Record<SizeSystem, string> = {
+      us: '7½',
+      uk: 'N½',
+      it: '14',
+      de: '54',
+      diameter: '17,2',
+    };
+
+    const update = () => {
+      const raw = input.value;
+      out.hidden = true;
+      msg.textContent = '';
+      if (!raw.trim()) return;
+      const circumference = circumferenceFromSystem(system.value as SizeSystem, raw);
+      if (Number.isNaN(circumference)) {
+        msg.textContent = `Diese Größe gibt es in diesem System nicht. Beispiel: ${placeholders[system.value as SizeSystem]}.`;
+        return;
+      }
+      const size = sizeFromCircumference(circumference);
+      out.hidden = false;
+      set('[data-out-size]', String(size.de.size));
+      const between = size.de.between
+        ? `Du liegst zwischen ${size.de.between[0]} und ${size.de.between[1]}. Im Zweifel nimm die größere. `
+        : '';
+      const rare = size.outOfRange
+        ? 'Diese Größe liegt außerhalb des üblichen Bereichs (44 bis 74). Viele Juweliere fertigen sie auf Bestellung.'
+        : '';
+      set('[data-out-note]', `${between}${rare}`);
+      set('[data-out-diameter]', `${formatMm(size.diameterMm)} mm`);
+      set('[data-out-circumference]', `${formatMm(size.circumferenceMm)} mm`);
+      set('[data-out-us]', size.us);
+      set('[data-out-uk]', `≈ ${size.uk}`);
+      set('[data-out-it]', String(size.it));
+    };
+
+    // A number typed for one system means something else in the next, so start clean.
+    system.addEventListener('change', () => {
+      input.placeholder = placeholders[system.value as SizeSystem];
+      input.value = '';
+      update();
+      input.focus();
+    });
+    input.addEventListener('input', update);
+  }
+</script>
+
+<style>
+  .conv {
+    padding: 1.25rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-md);
+  }
+
+  .conv-msg {
+    min-height: 1.375rem;
+    margin-top: 0.5rem;
+    font-size: var(--text-sm);
+    color: var(--color-danger);
+  }
+
+  .conv-out[hidden] {
+    display: none;
+  }
+
+  .conv-out {
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .conv-size {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+  }
+
+  .conv-size .num {
+    font-size: var(--text-6xl);
+    line-height: var(--text-6xl--line-height);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-ink);
+  }
+
+  .conv-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .conv-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  .conv-grid > div {
+    min-width: 0;
+    padding: 0.75rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-sunken);
+  }
+
+  .conv-grid dt {
+    font-size: var(--text-xs);
+    color: var(--color-ink-3);
+  }
+
+  .conv-grid dd {
+    margin-top: 0.125rem;
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-ink);
+  }
+
+  .cmp-wrap {
+    overflow-x: auto;
+    margin: 1rem 0 1.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+
+  .cmp {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+
+  .cmp th,
+  .cmp td {
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .cmp thead th {
+    color: var(--color-ink-3);
+    font-weight: var(--font-weight-semibold);
+    background: var(--color-surface-2);
+  }
+
+  .cmp tbody th {
+    color: var(--color-ink);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .cmp tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+</style>

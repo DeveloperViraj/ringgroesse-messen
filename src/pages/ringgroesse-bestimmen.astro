@@ -1,0 +1,207 @@
+---
+import DocLayout from '../layouts/DocLayout.astro';
+import FaqList from '../components/FaqList.astro';
+import ToolCta from '../components/ToolCta.astro';
+import { absolute, faqPage, type Faq } from '../lib/seo';
+
+const title = 'Ringgröße bestimmen: 6 Methoden im Vergleich';
+const description =
+  'Sechs Wege, die Ringgröße zu bestimmen, vom genauesten bis zum gröbsten: auf dem Handy, mit Schablone, Papierstreifen, Ringmaßband, Lineal oder beim Juwelier.';
+
+const faqs: Faq[] = [
+  {
+    q: 'Wie bestimme ich meine Ringgröße am genauesten?',
+    a: 'Zu Hause: einen passenden Ring vom selben Finger ausmessen, auf dem kalibrierten Handy-Bildschirm oder auf der ausgedruckten Schablone in Originalgröße. Ein Ring ist starr, das Ergebnis hängt also nicht davon ab, wie fest du ziehst. Noch sicherer ist das Anprobieren mit dem Ringmaß beim Juwelier.',
+  },
+  {
+    q: 'Kann ich die Ringgröße mit einem Lineal messen?',
+    a: 'Ja, aber nur ungefähr. Ein Lineal zeigt ganze Millimeter, und schon ein halber Millimeter im Durchmesser macht anderthalb Ringgrößen aus. Zum Gegenprüfen reicht es, für die Entscheidung zwischen zwei Größen nicht.',
+  },
+  {
+    q: 'Warum soll ich keinen Faden nehmen?',
+    a: 'Ein Faden dehnt sich und schneidet in die Haut ein. Fest gezogen ergibt er einen zu kleinen Wert, und der Ring wird zu eng. Ein Papierstreifen von etwa 1 cm Breite ist besser.',
+  },
+  {
+    q: 'An welchem Finger soll ich messen?',
+    a: 'An genau dem Finger, an dem der Ring sitzen soll, und an der richtigen Hand. Jeder Finger hat eine eigene Größe, und an der Hand, die du mehr benutzt, sind die Finger oft etwas dicker.',
+  },
+];
+---
+
+<DocLayout
+  title={title}
+  heading="Ringgröße bestimmen"
+  description={description}
+  schema={[faqPage(absolute('/ringgroesse-bestimmen'), faqs)]}
+>
+  <h2>Die 6 Methoden im Überblick</h2>
+  <div class="cmp-wrap">
+    <table class="cmp">
+      <thead>
+        <tr>
+          <th scope="col">Methode</th>
+          <th scope="col">Du brauchst</th>
+          <th scope="col">Genauigkeit</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Ringmaß beim Juwelier</th>
+          <td>Einen Termin oder Besuch im Geschäft</td>
+          <td>Am zuverlässigsten</td>
+        </tr>
+        <tr>
+          <th scope="row">Ring auf dem Handy</th>
+          <td>Einen passenden Ring und eine Karte</td>
+          <td>Sehr gut, auf 0,1 mm</td>
+        </tr>
+        <tr>
+          <th scope="row">Ausgedruckte Schablone</th>
+          <td>Einen Drucker und einen Ring</td>
+          <td>Sehr gut, bei 100 % Druck</td>
+        </tr>
+        <tr>
+          <th scope="row">Papierstreifen am Finger</th>
+          <td>Papier, Stift und Lineal</td>
+          <td>Gut, mit Sorgfalt</td>
+        </tr>
+        <tr>
+          <th scope="row">Ringmaßband aus Kunststoff</th>
+          <td>Ein gekauftes oder bestelltes Band</td>
+          <td>Gut</td>
+        </tr>
+        <tr>
+          <th scope="row">Lineal am Ring</th>
+          <td>Nur ein Lineal</td>
+          <td>Grob</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>1. Mit einem passenden Ring auf dem Handy</h2>
+  <p>
+    Das geht am schnellsten und ist eine der genauesten Methoden. Kalibriere den Bildschirm mit
+    einer Bankkarte oder einer 1-Euro-Münze, leg den Ring auf den Kreis und pass den Kreis an, bis
+    sein Rand genau an der Innenkante des Rings liegt. Der <a href="/#messen">Ringgrößenmesser</a>{' '}
+    zeigt dir Größe, Durchmesser und Umfang in Millimetern.
+  </p>
+  <p>
+    Nimm einen Ring vom selben Finger, an dem der neue sitzen soll, und schau senkrecht von oben auf
+    den Bildschirm, nicht schräg.
+  </p>
+
+  <h2>2. Mit einem Ring auf der Schablone zum Ausdrucken</h2>
+  <p>
+    Das <a href="/ringmassband-zum-ausdrucken">Ringmaßband zum Ausdrucken</a> enthält Kreise für die
+    Größen 48 bis 70. Druck es in Originalgröße, prüf den Ausdruck mit dem Kartenumriss und dem
+    Lineal auf dem Blatt und leg den Ring auf die Kreise, bis einer genau mit der Innenkante
+    übereinstimmt.
+  </p>
+
+  <h2>3. Am Finger mit einem Papierstreifen</h2>
+  <ol>
+    <li>Schneide einen Papierstreifen von etwa 1 cm Breite zu.</li>
+    <li>Wickle ihn um den unteren Teil des Fingers, eng anliegend, aber ohne zu drücken.</li>
+    <li>
+      Markiere, wo das Ende auf das Papier trifft, und prüf, ob der Streifen über das Gelenk passt.
+    </li>
+    <li>Leg ihn an ein Lineal und miss vom Anfang bis zur Markierung.</li>
+    <li>
+      Die Länge in Millimetern ist deine Ringgröße: 54 mm sind Größe 54. Oder gib sie unter{' '}
+      <a href="/ringgroesse-ohne-ring-messen">Ringgröße ohne Ring messen</a> ein.
+    </li>
+  </ol>
+  <p>
+    Miss dreimal an verschiedenen Tagen, immer am Abend, und nimm den größten Wert. Ist das Gelenk
+    deutlich dicker als der Fingeransatz, miss beides und nimm den Wert am Gelenk.
+  </p>
+
+  <h2>4. Mit einem Ringmaßband aus Kunststoff</h2>
+  <p>
+    Solche Bänder gibt es günstig zu kaufen, und manche Schmuck-Shops verschicken sie kostenlos. Das
+    Ende wird durch einen Schlitz gezogen, bis das Band eng anliegt, ohne zu drücken, und die Größe
+    steht direkt auf der Skala. Prüf vorher, ob die Skala deutsche Größen (Umfang) oder US-Größen
+    zeigt.
+  </p>
+
+  <h2>5. Beim Juwelier mit dem Ringmaß</h2>
+  <p>
+    Das Ringmaß ist ein Satz Probierringe, einer für jede Größe. Du probierst, bis einer leicht über
+    das Gelenk geht und sich nicht von selbst dreht. Weil du den Ring am Finger spürst, ist das die
+    zuverlässigste Methode, besonders für breite Trauringe: Frag nach einem Probierring in derselben
+    Breite.
+  </p>
+
+  <h2>6. Mit einem Lineal am Ring</h2>
+  <p>
+    Leg den Ring auf ein Lineal und miss von Innenkante zu Innenkante, genau durch die Mitte. Für
+    eine erste Idee reicht das, aber ein Lineal zeigt nur ganze Millimeter, und ein halber
+    Millimeter Durchmesser sind schon anderthalb Größen. Für die Entscheidung nimm eine der Methoden
+    oben.
+  </p>
+
+  <ToolCta />
+
+  <h2>Was für alle Methoden gilt</h2>
+  <ul>
+    <li>
+      <strong>Miss am Abend</strong> und mit normal warmen Händen. Morgens und bei Kälte sind die
+      Finger dünner, nach dem Sport oder salzigem Essen dicker.
+    </li>
+    <li>
+      <strong>Breite Ringe sitzen enger.</strong> Ab etwa 6 mm Breite plane eine Größe mehr ein.
+    </li>
+    <li>
+      <strong>Zwischen zwei Größen?</strong> Nimm die größere. Ringe aus Edelstahl, Titan oder
+      Wolfram lassen sich meist nicht ändern, Memoire-Ringe mit Steinen rundherum auch nicht.
+    </li>
+    <li>
+      <strong>Prüf die Tabelle des Shops.</strong> Nennt er eine Zahl um 17 statt um 54, meint er
+      wahrscheinlich den Durchmesser. Mehr dazu im Ratgeber „
+      <a href="/durchmesser-oder-umfang">Durchmesser oder Umfang?</a>“.
+    </li>
+  </ul>
+
+  <h2>Häufige Fragen</h2>
+  <FaqList faqs={faqs} />
+</DocLayout>
+
+<style>
+  .cmp-wrap {
+    overflow-x: auto;
+    margin: 1rem 0 1.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+
+  .cmp {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+
+  .cmp th,
+  .cmp td {
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .cmp thead th {
+    color: var(--color-ink-3);
+    font-weight: var(--font-weight-semibold);
+    background: var(--color-surface-2);
+  }
+
+  .cmp tbody th {
+    color: var(--color-ink);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .cmp tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+</style>

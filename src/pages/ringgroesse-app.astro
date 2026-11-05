@@ -1,0 +1,103 @@
+---
+import DocLayout from '../layouts/DocLayout.astro';
+import FaqList from '../components/FaqList.astro';
+import ToolCta from '../components/ToolCta.astro';
+import { absolute, faqPage, type Faq } from '../lib/seo';
+
+const title = 'Ringgrößen-App: Ringgröße messen ohne Download';
+const description =
+  'Du suchst eine Ringgrößen-App? Das Tool im Browser kann dasselbe, ohne Download, Konto oder Abo, und liegt auf Wunsch wie eine App auf dem Startbildschirm.';
+
+const faqs: Faq[] = [
+  {
+    q: 'Gibt es eine kostenlose App zum Messen der Ringgröße?',
+    a: 'Du brauchst keine. Der Ringgrößenmesser auf dieser Seite läuft im Browser deines Handys, kostet nichts und verlangt kein Konto. Er misst einen Ring auf dem kalibrierten Bildschirm oder rechnet deinen Fingerumfang in die Ringgröße um.',
+  },
+  {
+    q: 'Funktioniert das auf dem iPhone und auf Android?',
+    a: 'Ja, in jedem aktuellen Browser: Safari und Chrome auf dem iPhone, Chrome, Samsung Internet oder Firefox auf Android. Auch am Computer funktioniert es.',
+  },
+  {
+    q: 'Brauche ich Internet zum Messen?',
+    a: 'Zum Öffnen der Seite ja. Gerechnet wird danach auf deinem Gerät, und deine Maße werden nirgendwohin gesendet.',
+  },
+];
+---
+
+<DocLayout
+  title={title}
+  heading="Ringgrößen-App"
+  description={description}
+  schema={[faqPage(absolute('/ringgroesse-app'), faqs)]}
+>
+  <h2>Warum du keine App brauchst</h2>
+  <p>
+    Eine Ringgrößen-App macht im Grunde zwei Dinge: Sie lässt dich einen Ring auf dem Bildschirm
+    ausmessen, oder sie rechnet deinen Fingerumfang in eine Größe um. Beides kann ein Browser
+    genauso gut. Der <a href="/#messen">Ringgrößenmesser</a> auf dieser Seite macht genau das:
+  </p>
+  <ul>
+    <li>
+      <strong>Kein Download.</strong> Er öffnet sich in Sekunden und belegt keinen Speicherplatz.
+    </li>
+    <li>
+      <strong>Kein Konto, kein Abo.</strong> Du siehst dein Ergebnis sofort, ohne Anmeldung und ohne
+      Werbung vor dem Messen.
+    </li>
+    <li>
+      <strong>Keine Berechtigungen.</strong> Er braucht keinen Zugriff auf Kamera, Kontakte oder
+      Standort.
+    </li>
+    <li>
+      <strong>Deine Maße bleiben bei dir.</strong> Gerechnet wird auf deinem Gerät. Nur die
+      Kalibrierung merkt sich dein Browser, damit du sie nicht wiederholen musst.
+    </li>
+  </ul>
+
+  <h2>Wie bei einer App: auf den Startbildschirm legen</h2>
+  <p>
+    Wenn du den Ringgrößenmesser öfter brauchst, leg ihn mit einem Symbol auf den Startbildschirm.
+  </p>
+  <h3>iPhone und iPad (Safari)</h3>
+  <ol>
+    <li>Öffne {Astro.site?.host} in Safari.</li>
+    <li>
+      Tipp auf das Teilen-Symbol (das Quadrat mit dem Pfeil nach oben): auf dem iPhone unten, auf
+      dem iPad oben.
+    </li>
+    <li>
+      Wähl <strong>Zum Home-Bildschirm</strong> und bestätige mit <strong>Hinzufügen</strong>.
+    </li>
+  </ol>
+  <h3>Android (Chrome)</h3>
+  <ol>
+    <li>Öffne {Astro.site?.host} in Chrome.</li>
+    <li>Tipp oben rechts auf die drei Punkte.</li>
+    <li>
+      Wähl <strong>Zum Startbildschirm hinzufügen</strong> oder <strong>App installieren</strong>.
+    </li>
+  </ol>
+  <p>
+    Danach startet der Ringgrößenmesser wie eine App mit eigenem Symbol. Kalibriere ihn dort einmal
+    neu: Auf dem iPhone hat die Version auf dem Home-Bildschirm einen eigenen Speicher und übernimmt
+    die Kalibrierung aus Safari nicht. Danach bleibt sie gespeichert.
+  </p>
+
+  <h2>Wie genau ist das Messen auf dem Handy?</h2>
+  <p>
+    Genauso genau wie in einer App, denn beide stehen vor demselben Problem: Das Handy kennt die
+    echte Größe seines Bildschirms nicht. Jeder seriöse Ringgrößenmesser lässt dich deshalb zuerst
+    mit einem Gegenstand bekannter Größe kalibrieren. Hier ist das eine Bankkarte nach ISO/IEC 7810
+    (85,60 × 53,98 mm), eine 1-Euro-Münze (23,25 mm) oder ein Lineal. Danach misst du in Schritten
+    von 0,1 mm.
+  </p>
+  <p>
+    Wie du die Ringgröße auch ohne Handy bestimmst, steht unter{' '}
+    <a href="/ringgroesse-bestimmen">Ringgröße bestimmen</a>.
+  </p>
+
+  <ToolCta />
+
+  <h2>Häufige Fragen</h2>
+  <FaqList faqs={faqs} />
+</DocLayout>

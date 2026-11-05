@@ -1,0 +1,129 @@
+---
+import DocLayout from '../layouts/DocLayout.astro';
+import ContactLine from '../components/ContactLine.astro';
+import OperatorAddress from '../components/OperatorAddress.astro';
+import { SITE } from '../config/site';
+---
+
+<DocLayout
+  title="Datenschutzerklärung"
+  description={`Wie ${SITE.name} mit deinen Daten umgeht: Die Messung bleibt auf deinem Gerät, die Seite setzt keine Cookies und verlangt keine Anmeldung.`}
+  crumb="Datenschutz"
+>
+  <p class="text-sm">Stand: November 2026</p>
+
+  <h2>Kurz gesagt</h2>
+  <ul>
+    <li>Du brauchst kein Konto und gibst keinen Namen, keine E-Mail und keine Telefonnummer an.</li>
+    <li>Deine Maße werden auf deinem Gerät berechnet und nicht an uns gesendet.</li>
+    <li>Die Seite setzt keine Cookies, zeigt keine Werbung und nutzt keine Tracking-Dienste.</li>
+    <li>
+      Wie jede Website wird sie über einen Server ausgeliefert, der technische Verbindungsdaten
+      verarbeitet. Das erledigt Cloudflare.
+    </li>
+  </ul>
+
+  <h2>1. Verantwortlicher</h2>
+  <p>
+    Verantwortlich für die Datenverarbeitung auf dieser Website im Sinne der
+    Datenschutz-Grundverordnung (DSGVO) ist:
+  </p>
+  <OperatorAddress />
+  <p>
+    E-Mail: <ContactLine />
+  </p>
+
+  <h2>2. Was auf deinem Gerät gespeichert wird</h2>
+  <p>
+    Dein Browser speichert auf deinem eigenen Gerät (im sogenannten localStorage) die kalibrierte
+    Bildschirmgröße, damit du nicht jedes Mal neu kalibrieren musst, außerdem die Größen, die du im
+    Trauring-Tool speicherst, und deine Wahl zwischen hellem und dunklem Design. Diese Daten
+    verlassen dein Gerät nicht und werden nicht an uns gesendet. Cookies setzen wir nicht.
+  </p>
+  <p>
+    Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG: Die Speicherung ist unbedingt erforderlich, damit
+    wir dir den von dir ausdrücklich gewünschten Dienst bereitstellen können. Du kannst die Daten
+    jederzeit löschen, indem du in deinem Browser die Website-Daten für {SITE.domain} entfernst.
+  </p>
+
+  <h2>3. Hosting und Verbindungsdaten</h2>
+  <p>
+    Die Website wird bei Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA, gehostet.
+    Bei jedem Aufruf verarbeitet Cloudflare technische Daten, die dein Browser automatisch
+    übermittelt: deine IP-Adresse, Datum und Uhrzeit, die aufgerufene Adresse, die Seite, von der du
+    kommst, sowie Browser und Betriebssystem. Das ist nötig, um die Seite auszuliefern, sie vor
+    Angriffen zu schützen und die Aufrufe in zusammengefasster Form zu zählen. Wir selbst sehen
+    dabei nur Gesamtzahlen, keine einzelnen IP-Adressen.
+  </p>
+  <p>
+    Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt in einer
+    sicheren und schnellen Bereitstellung der Website. Cloudflare verarbeitet die Daten in unserem
+    Auftrag, auch auf Servern außerhalb der EU. Cloudflare ist nach dem EU-US Data Privacy Framework
+    zertifiziert, für das die EU-Kommission ein angemessenes Datenschutzniveau festgestellt hat
+    (Art. 45 DSGVO).
+  </p>
+
+  <h2>4. Geteilte Links</h2>
+  <p>
+    Wenn du einen Link zu deinem Ergebnis kopierst oder verschickst, enthält er nur das Maß in
+    Millimetern, zum Beispiel <code>?c=54.0</code>, im Trauring-Tool die zwei Maße, aber keinen
+    Namen und keine anderen persönlichen Angaben. Öffnet jemand den Link, wird die Seite wie bei
+    jedem anderen Aufruf über Cloudflare ausgeliefert.
+  </p>
+
+  <h2>5. Schriften und externe Inhalte</h2>
+  <p>
+    Die Schriften liegen auf unserem eigenen Server. Die Seite lädt keine Inhalte von Google Fonts,
+    sozialen Netzwerken oder Werbenetzwerken.
+  </p>
+  <p>
+    Einige Schaltflächen führen zu anderen Diensten: „Per WhatsApp senden“ öffnet WhatsApp (Meta),
+    „Spendier uns einen Kaffee“ öffnet die Seite von Buy Me a Coffee. Diese Dienste werden erst
+    kontaktiert, wenn du darauf tippst. Dann gelten deren eigene Datenschutzerklärungen.
+  </p>
+
+  <h2>6. Wenn du uns schreibst</h2>
+  <p>
+    Schreibst du an <ContactLine />, verarbeiten wir deine E-Mail-Adresse und den Inhalt deiner
+    Nachricht, um dir zu antworten. Die Nachricht wird über die E-Mail-Weiterleitung von Cloudflare
+    in unser Postfach bei Google (Gmail) zugestellt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO,
+    unser berechtigtes Interesse an der Beantwortung deiner Anfrage. Wir geben deine Nachricht nicht
+    weiter und löschen sie, wenn sie erledigt ist, es sei denn, gesetzliche Pflichten verlangen eine
+    längere Aufbewahrung.
+  </p>
+
+  <h2>7. Werbung</h2>
+  <p>
+    Die Seite zeigt derzeit keine Werbung. Sollte sich das ändern, passen wir diese Erklärung vorher
+    an und holen deine Einwilligung ein, wo sie nötig ist.
+  </p>
+
+  <h2>8. Deine Rechte</h2>
+  <p>Du hast nach der DSGVO das Recht auf:</p>
+  <ul>
+    <li>Auskunft über die Daten, die wir über dich verarbeiten (Art. 15),</li>
+    <li>Berichtigung unrichtiger Daten (Art. 16),</li>
+    <li>Löschung (Art. 17) und Einschränkung der Verarbeitung (Art. 18),</li>
+    <li>Datenübertragbarkeit (Art. 20),</li>
+    <li>Widerspruch gegen Verarbeitungen, die auf Art. 6 Abs. 1 lit. f DSGVO beruhen (Art. 21).</li>
+  </ul>
+  <p>
+    Außer den E-Mails, die du uns schickst, speichert die Seite keine personenbezogenen Daten bei
+    uns. Schreib uns trotzdem jederzeit, wenn du eines dieser Rechte nutzen möchtest. Außerdem
+    kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), in Deutschland
+    zum Beispiel bei der Behörde deines Bundeslandes, in Österreich bei der Datenschutzbehörde. In
+    der Schweiz ist der Eidgenössische Datenschutz- und Öffentlichkeitsbeauftragte (EDÖB) zuständig.
+  </p>
+
+  <h2>9. Keine automatisierten Entscheidungen</h2>
+  <p>
+    Wir treffen keine automatisierten Entscheidungen über dich und erstellen keine Profile. Du bist
+    nicht verpflichtet, uns Daten zu geben: Das Tool funktioniert ohne jede Angabe.
+  </p>
+
+  <h2>10. Änderungen</h2>
+  <p>
+    Wir passen diese Erklärung an, wenn sich die Seite oder die Rechtslage ändert. Es gilt die
+    Fassung, die hier steht.
+  </p>
+</DocLayout>

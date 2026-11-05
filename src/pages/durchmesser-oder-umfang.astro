@@ -1,0 +1,296 @@
+---
+import DocLayout from '../layouts/DocLayout.astro';
+import FaqList from '../components/FaqList.astro';
+import ToolCta from '../components/ToolCta.astro';
+import { formatMm } from '../lib/format';
+import { absolute, faqPage, type Faq } from '../lib/seo';
+import { circumferenceFromDiameter, circumferenceFromItalian } from '../lib/sizes';
+
+const title = 'Ringgröße 17 oder 54? Durchmesser und Umfang einfach erklärt';
+const description =
+  'Warum derselbe Ring mal Größe 54 und mal 17 heißt, wie du erkennst, welche Zahl ein Shop meint, und warum eine Schweizer 14 eine deutsche 54 sein kann.';
+
+const d17 = Math.round(circumferenceFromDiameter(17));
+const it17 = circumferenceFromItalian(17);
+
+const faqs: Faq[] = [
+  {
+    q: 'Ist die Ringgröße der Durchmesser oder der Umfang?',
+    a: 'In Deutschland und Österreich ist die Ringgröße der Innenumfang in Millimetern. Größe 54 bedeutet 54 mm Umfang und rund 17,2 mm Durchmesser. Manche Shops geben trotzdem den Durchmesser an, deshalb lohnt sich ein Blick in deren Größentabelle.',
+  },
+  {
+    q: 'Wie rechne ich Durchmesser in Umfang um?',
+    a: 'Durchmesser mal π (3,1416) ergibt den Umfang. 17,2 mm Durchmesser sind 54 mm Umfang, also Größe 54. Umgekehrt teilst du den Umfang durch 3,1416.',
+  },
+  {
+    q: 'Was bedeutet Ringgröße 17?',
+    a: `Meist den Innendurchmesser von 17 mm, das ist rund Größe ${d17}. Bei italienischen Marken oder einem Schweizer Juwelier kann 17 aber auch „Umfang minus 40“ sein, also Größe ${it17}. Das sind ${it17 - d17} Größen Unterschied.`,
+  },
+];
+---
+
+<DocLayout
+  title={title}
+  heading="Durchmesser oder Umfang?"
+  description={description}
+  schema={[faqPage(absolute('/durchmesser-oder-umfang'), faqs)]}
+  wide
+>
+  <div slot="tool" class="reader" data-reader>
+    <label class="block min-w-0">
+      <span class="mb-1.5 block text-sm font-semibold text-ink-2">
+        Welche Zahl nennt der Shop? Hier eingeben
+      </span>
+      <input
+        type="text"
+        inputmode="decimal"
+        autocomplete="off"
+        class="field"
+        placeholder="z. B. 17"
+        data-reader-input
+      />
+    </label>
+    <div class="reader-out" data-reader-out aria-live="polite">
+      <p class="text-ink-2">Hier siehst du, welche deutsche Größe hinter der Zahl stecken kann.</p>
+    </div>
+  </div>
+
+  <h2>Die kurze Antwort</h2>
+  <p>
+    <strong>Die deutsche Ringgröße ist der Innenumfang in Millimetern.</strong> Größe 54 heißt: Ein
+    Band um die Innenseite des Rings wäre 54 mm lang. Der Innendurchmesser desselben Rings beträgt{' '}
+    {formatMm(54 / Math.PI)} mm. Beide Zahlen beschreiben denselben Ring, nur einmal ringsherum und
+    einmal quer gemessen.
+  </p>
+  <p>Im Handel begegnen dir vier Zahlenbereiche, die man leicht verwechselt:</p>
+  <div class="cmp-wrap">
+    <table class="cmp">
+      <thead>
+        <tr>
+          <th scope="col">Zahl im Shop</th>
+          <th scope="col">Bedeutet meistens</th>
+          <th scope="col">Beispiel für denselben Ring</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">44 bis 74</th>
+          <td>Innenumfang in mm (Deutschland, Österreich, Frankreich)</td>
+          <td class="num">54</td>
+        </tr>
+        <tr>
+          <th scope="row">14 bis 24, oft mit Komma</th>
+          <td>Innendurchmesser in mm</td>
+          <td class="num">17,2</td>
+        </tr>
+        <tr>
+          <th scope="row">4 bis 34, ganze Zahlen</th>
+          <td>Umfang minus 40 (Italien, Spanien, manche Schweizer Juweliere)</td>
+          <td class="num">14</td>
+        </tr>
+        <tr>
+          <th scope="row">3 bis 13, mit ½</th>
+          <td>US-Größe</td>
+          <td class="num">7</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Die Falle: glatte Zahlen zwischen 14 und 24</h2>
+  <p>
+    Eine Zahl mit Komma wie 17,2 ist fast immer ein Durchmesser. Bei einer glatten 17 wird es
+    knifflig: Als Durchmesser ist das Größe {d17}, als italienische oder ältere Schweizer Größe aber
+    Größe {it17}. Das sind {it17 - d17} Größen Unterschied: Der Ring wäre entweder viel zu eng oder
+    viel zu weit.
+  </p>
+  <p>So findest du heraus, was gemeint ist:</p>
+  <ol>
+    <li>
+      <strong>Öffne die Größentabelle des Shops.</strong> Steht neben der Zahl „Durchmesser“, „Ø“
+      oder „Innendurchmesser“, ist es der Durchmesser. Steht dort „Umfang“, ist es der Umfang.
+    </li>
+    <li>
+      <strong>Schau, welche Zahlen es überhaupt gibt.</strong> Reichen die Größen von 48 bis 66, ist
+      es der Umfang. Reichen sie von 15 bis 21 in halben Schritten, ist es der Durchmesser. Ganze
+      Zahlen von 8 bis 26 deuten auf „Umfang minus 40“ hin.
+    </li>
+    <li>
+      <strong>Achte auf Herkunft und Marke.</strong> Italienische Marken und manche Schweizer
+      Juweliere zählen nach „Umfang minus 40“. Viele Angebote auf internationalen Marktplätzen
+      nennen den Durchmesser oder die US-Größe.
+    </li>
+    <li>
+      <strong>Im Zweifel nachfragen.</strong> Frag den Shop nach dem Innendurchmesser in
+      Millimetern. Damit liegst du in jedem System richtig.
+    </li>
+  </ol>
+
+  <h2>Schweiz: zwei Skalen nebeneinander</h2>
+  <p>
+    In der Schweiz begegnen dir beide Systeme. Viele Geschäfte und Online-Shops nutzen heute den
+    Umfang wie in Deutschland. Einige traditionelle Juweliere, etwa Gübelin, führen in ihrer Tabelle
+    dagegen die Schweizer „Ringgrösse“ nach „Umfang minus 40“: Dort ist ein Ring mit 54 mm Umfang
+    Größe 14. Wenn du in der Schweiz bestellst, prüf deshalb, ob die Tabelle Werte um 14 oder um 54
+    zeigt.
+  </p>
+
+  <h2>Warum das Tool beides anzeigt</h2>
+  <p>
+    Der <a href="/#messen">Ringgrößenmesser</a> zeigt dir die deutsche Größe, den Innendurchmesser
+    und den Innenumfang in Millimetern sowie die italienische und die US-Größe. So kannst du jede
+    Tabelle vergleichen, egal welche Zahl der Shop verwendet. Für alle Größen auf einen Blick gibt
+    es die <a href="/ringgroessentabelle">Ringgrößentabelle</a>.
+  </p>
+
+  <ToolCta />
+
+  <h2>Häufige Fragen</h2>
+  <FaqList faqs={faqs} />
+</DocLayout>
+
+<script>
+  import { formatMm, parseDecimal } from '../lib/format';
+  import { interpretSizeNumber, type Reading } from '../lib/sizes';
+
+  const LABEL: Record<Reading, string> = {
+    circumference: 'Als Innenumfang in mm (Deutschland, Österreich)',
+    diameter: 'Als Innendurchmesser in mm',
+    italian: 'Als Größe „Umfang minus 40“ (Italien, Spanien, Schweiz alt)',
+    us: 'Als US-Größe',
+  };
+
+  const box = document.querySelector<HTMLElement>('[data-reader]');
+  const input = box?.querySelector<HTMLInputElement>('[data-reader-input]');
+  const out = box?.querySelector<HTMLElement>('[data-reader-out]');
+  if (box && input && out) {
+    const initial = out.innerHTML;
+    input.addEventListener('input', () => {
+      if (!input.value.trim()) {
+        out.innerHTML = initial;
+        return;
+      }
+      const value = parseDecimal(input.value);
+      const readings = interpretSizeNumber(value);
+      out.replaceChildren();
+      if (readings.length === 0) {
+        const p = document.createElement('p');
+        p.className = 'reader-error';
+        p.textContent =
+          'Diese Zahl passt zu keiner üblichen Ringgröße. Bitte nur die Zahl eingeben.';
+        out.append(p);
+        return;
+      }
+      const lead = document.createElement('p');
+      lead.className = 'reader-lead';
+      lead.textContent =
+        readings.length === 1
+          ? 'Diese Zahl ist eindeutig:'
+          : `Vorsicht, diese Zahl kann ${readings.length} verschiedene Größen bedeuten:`;
+      const list = document.createElement('ul');
+      list.className = 'reader-list';
+      for (const reading of readings) {
+        const li = document.createElement('li');
+        const label = document.createElement('span');
+        label.textContent = LABEL[reading.reading];
+        const size = document.createElement('strong');
+        size.textContent = `Größe ${reading.size}`;
+        const mm = document.createElement('span');
+        mm.className = 'reader-mm';
+        mm.textContent = `${formatMm(reading.circumferenceMm)} mm Umfang · ${formatMm(reading.circumferenceMm / Math.PI)} mm Durchmesser`;
+        li.append(label, size, mm);
+        list.append(li);
+      }
+      out.append(lead, list);
+    });
+  }
+</script>
+
+<style>
+  .reader {
+    padding: 1.25rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-md);
+  }
+
+  .reader-out {
+    margin-top: 0.75rem;
+    font-size: var(--text-sm);
+  }
+
+  .reader-out :global(.reader-lead) {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-ink);
+  }
+
+  .reader-out :global(.reader-error) {
+    color: var(--color-danger);
+  }
+
+  .reader-out :global(.reader-list) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .reader-out :global(.reader-list li) {
+    display: grid;
+    gap: 0.125rem;
+    padding: 0.75rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-sunken);
+    color: var(--color-ink-2);
+  }
+
+  .reader-out :global(.reader-list strong) {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    line-height: var(--text-2xl--line-height);
+    color: var(--color-ink);
+  }
+
+  .reader-out :global(.reader-mm) {
+    font-size: var(--text-xs);
+    color: var(--color-ink-3);
+  }
+
+  .cmp-wrap {
+    overflow-x: auto;
+    margin: 1rem 0 1.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+
+  .cmp {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+
+  .cmp th,
+  .cmp td {
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .cmp thead th {
+    color: var(--color-ink-3);
+    font-weight: var(--font-weight-semibold);
+    background: var(--color-surface-2);
+  }
+
+  .cmp tbody th {
+    color: var(--color-ink);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .cmp tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+</style>

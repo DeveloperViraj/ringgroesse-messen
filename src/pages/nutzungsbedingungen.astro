@@ -1,0 +1,51 @@
+---
+import DocLayout from '../layouts/DocLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<DocLayout
+  title="Nutzungsbedingungen"
+  description={`Die Regeln für ${SITE.name}: kostenloses Werkzeug, das Ergebnis als Orientierung und die Tabelle des Shops als letzte Instanz.`}
+  crumb="Nutzungsbedingungen"
+>
+  <p class="text-sm">Stand: November 2026</p>
+
+  <h2>Kostenlose Nutzung</h2>
+  <p>
+    {SITE.name} ist kostenlos und ohne Anmeldung nutzbar. Mit der Nutzung der Seite erklärst du dich
+    mit diesen Bedingungen einverstanden.
+  </p>
+
+  <h2>Das Ergebnis ist ein Richtwert</h2>
+  <p>
+    Die angezeigte Größe hängt von der Kalibrierung des Bildschirms ab, davon, wie Ring oder Finger
+    gemessen wurden, und von der Größentabelle, die ein Shop verwendet. Wir achten darauf, dass die
+    Berechnungen stimmen, aber das Ergebnis ist ein Richtwert, keine Garantie. Vergleiche vor dem
+    Kauf das Maß in Millimetern mit der Tabelle des Shops und kauf möglichst dort, wo der Ring
+    angepasst oder umgetauscht werden kann.
+  </p>
+
+  <h2>Haftung</h2>
+  <p>
+    Für Käufe, Größenänderungen, Umtausch oder Rücksendungen, die auf Messungen dieser Seite
+    beruhen, übernehmen wir keine Haftung, soweit das gesetzlich zulässig ist. Für jeden Kauf gelten
+    die Bedingungen des Shops, bei dem du kaufst.
+  </p>
+
+  <h2>Links zu anderen Seiten</h2>
+  <p>
+    Einige Seiten nennen oder verlinken Dritte, zum Beispiel Juweliere, Shops oder Quellen. Auf die
+    verlinkten Seiten haben wir keinen Einfluss, und für ihre Inhalte sind ihre Betreiber
+    verantwortlich.
+  </p>
+
+  <h2>Inhalte</h2>
+  <p>
+    Texte, Tabellen, Zeichnungen und die Vorlage zum Ausdrucken darfst du für den privaten Gebrauch
+    nutzen. Wenn du Inhalte an anderer Stelle veröffentlichst, nenn bitte die Quelle mit einem Link
+    zu {SITE.domain}.
+  </p>
+
+  <h2>Änderungen</h2>
+  <p>Diese Bedingungen können sich ändern. Das Datum oben zeigt den Stand der aktuellen Fassung.</p>
+</DocLayout>

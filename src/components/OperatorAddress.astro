@@ -1,0 +1,39 @@
+---
+/**
+ * The operator's name and postal address (SITE.operator), for the Impressum and the privacy
+ * policy. German law wants both to be real; until the owner fills them in, local builds show a
+ * placeholder and Cloudflare builds (CF_PAGES=1) stop, so the site can never go live without them.
+ */
+import { SITE } from '../config/site';
+
+const { name, addressLines } = SITE.operator;
+const missing = !name || addressLines.length === 0;
+if (missing && process.env.CF_PAGES === '1') {
+  throw new Error(
+    'SITE.operator in src/config/site.ts is empty. Fill in the name and postal address for the Impressum before deploying.',
+  );
+}
+---
+
+{missing ? (
+  <p class="placeholder">[Name und Anschrift werden vor dem Start eingetragen.]</p>
+) : (
+  <p>
+    {name}
+    {addressLines.map((line) => (
+      <>
+        <br />
+        {line}
+      </>
+    ))}
+  </p>
+)}
+
+<style>
+  .placeholder {
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-warn-soft);
+    color: var(--color-warn-ink);
+  }
+</style>

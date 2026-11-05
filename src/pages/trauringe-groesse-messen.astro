@@ -1,0 +1,114 @@
+---
+import DocLayout from '../layouts/DocLayout.astro';
+import CouplePanel from '../components/CouplePanel.astro';
+import FaqList from '../components/FaqList.astro';
+import RingSizer from '../components/RingSizer.astro';
+import { absolute, faqPage, webApplication, type Faq } from '../lib/seo';
+
+const title = 'Trauringe: Ringgröße für beide messen, auch aus der Ferne';
+const description =
+  'Messt die Größe für eure Trauringe auf dem Handy und habt beide Größen in einem Link, auch aus der Ferne. Kostenlos, ohne Anmeldung, mit Tipps zu Breite und Hand.';
+
+const faqs: Faq[] = [
+  {
+    q: 'Haben beide Trauringe dieselbe Größe?',
+    a: 'Fast nie. Jeder Ring wird für den Finger der Person gemacht, die ihn trägt, also braucht jeder sein eigenes Maß. Das Tool speichert eine Größe pro Person.',
+  },
+  {
+    q: 'An welcher Hand wird der Ehering getragen?',
+    a: 'In Deutschland und Österreich meist am rechten Ringfinger, in der Schweiz am linken. Den Verlobungsring tragen viele links. Messt den Finger, an dem der Ring tatsächlich sitzen soll, denn jede Hand und jeder Finger hat eine eigene Größe.',
+  },
+  {
+    q: 'Können wir aus der Ferne messen?',
+    a: 'Ja. Wenn du deine Größe gespeichert hast, schick den Link per WhatsApp. Er öffnet das Tool auf dem Handy der anderen Person mit deiner Größe, und sobald sie gemessen hat, stehen beide Größen nebeneinander.',
+  },
+  {
+    q: 'Stehen unsere Namen im Link?',
+    a: 'Nein. Der Link enthält nur die zwei Maße in Millimetern, weder Namen noch andere persönliche Daten, und es wird nichts an uns gesendet.',
+  },
+];
+
+const schema = [
+  webApplication({
+    url: absolute('/trauringe-groesse-messen'),
+    name: 'Trauring-Größe für zwei messen',
+    description,
+  }),
+  faqPage(absolute('/trauringe-groesse-messen'), faqs),
+];
+---
+
+<DocLayout
+  title={title}
+  heading="Trauringe: Größe für beide messen"
+  description={description}
+  schema={schema}
+  crumb="Trauringe"
+  wide
+>
+  <div slot="tool">
+    <RingSizer />
+    <CouplePanel />
+  </div>
+
+  <h2>So messt ihr für Trauringe</h2>
+  <ul>
+    <li>
+      <strong>Messt beide am Abend</strong> und mit normal warmen Händen. Morgens und bei Kälte sind
+      die Finger dünner, direkt nach dem Sport dicker.
+    </li>
+    <li>
+      <strong>Messt den richtigen Finger.</strong> In Deutschland und Österreich sitzt der Ehering
+      meist rechts, in der Schweiz links. An der Hand, die man mehr benutzt, sind die Finger oft
+      etwas dicker.
+    </li>
+    <li>
+      <strong>Gibt es schon einen passenden Ring an diesem Finger, messt den Ring</strong>: Das ist
+      genauer, als den Finger zu messen.
+    </li>
+    <li>
+      <strong>Ohne Ring nehmt einen Papierstreifen</strong>, keinen Faden. Ein Faden dehnt sich und
+      ergibt einen zu kleinen Wert.
+    </li>
+  </ul>
+
+  <h2>Verändert die Breite die Größe?</h2>
+  <p>
+    Sie verändert, wie der Ring sitzt. Trauringe mit 2 bis 3 mm sind schmal, 4 bis 5 mm gelten als
+    mittel und ab 6 mm als breit. Ein breiter Ring bedeckt mehr Haut und sitzt bei gleicher Größe
+    enger als ein schmaler. Ab etwa 6 mm zieht ihr am besten einen Probierring in derselben Breite
+    an. Geht das nicht, plant eine halbe bis ganze Größe mehr ein.
+  </p>
+
+  <h2>Komfortprofil oder flach?</h2>
+  <p>
+    Ringe mit Komfortprofil sind innen leicht gewölbt und gleiten besser über das Gelenk als flache
+    Ringe derselben Breite. Die Größe bleibt dieselbe, aber das Komfortprofil fühlt sich oft etwas
+    angenehmer an.
+  </p>
+
+  <h2>Zwischen zwei Größen?</h2>
+  <p>
+    Nehmt die größere: Enger machen geht leichter als weiter. Fragt vor dem Kauf, ob der Juwelier
+    die Größe nachträglich anpasst und ob eine erste Änderung kostenlos ist. Viele Trauring-Shops
+    verschicken außerdem Probierringe oder ein Ringmaß, bevor ihr bestellt. Bei Trauringen aus
+    Edelstahl, Titan oder Wolfram ist Vorsicht geboten: Sie lassen sich meist nicht ändern.
+  </p>
+
+  <h2>Was, wenn der Shop eine andere Zahl nennt?</h2>
+  <p>
+    Manche Shops geben den Innendurchmesser an, zum Beispiel 17,2 statt 54, und einige Schweizer
+    Juweliere zählen nach „Umfang minus 40“. Deshalb zeigt jede gespeicherte Größe auch die
+    Millimeter. Wie ihr die Zahlen auseinanderhaltet, steht im Ratgeber „
+    <a href="/durchmesser-oder-umfang">Durchmesser oder Umfang?</a>“.
+  </p>
+
+  <h2>Soll es eine Überraschung sein?</h2>
+  <p>
+    Dann hilft der Link an die andere Person nicht weiter. Lies stattdessen, wie du die{' '}
+    <a href="/ringgroesse-heimlich-messen">Ringgröße heimlich herausfindest</a>.
+  </p>
+
+  <h2>Häufige Fragen</h2>
+  <FaqList faqs={faqs} />
+</DocLayout>

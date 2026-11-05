@@ -1,0 +1,37 @@
+---
+import DocLayout from '../layouts/DocLayout.astro';
+import ContactLine from '../components/ContactLine.astro';
+import { SITE } from '../config/site';
+---
+
+<DocLayout
+  title="Kontakt"
+  description={`So erreichst du ${SITE.name}: Fehler, abweichende Größentabellen, Ideen und Fragen zum Datenschutz.`}
+  crumb="Kontakt"
+>
+  <p>
+    Schreib an <ContactLine />. Du kannst auf Deutsch oder auf Englisch schreiben.
+  </p>
+
+  <h2>Hilf mit, das Tool besser zu machen</h2>
+  <ul>
+    <li>
+      <strong>Ein Shop zählt anders?</strong> Schick uns den Namen und den Link zur Größentabelle.
+      Das hilft, den Ratgeber „<a href="/durchmesser-oder-umfang">Durchmesser oder Umfang?</a>“
+      aktuell zu halten.
+    </li>
+    <li>
+      <strong>Der Juwelier kam auf eine andere Größe?</strong> Schreib, welche Größe du hier
+      gemessen hast, welche der Juwelier genannt hat und, wenn bekannt, das Maß in Millimetern.
+    </li>
+    <li>
+      <strong>Etwas hat auf deinem Gerät nicht funktioniert?</strong> Nenn uns das Modell und den
+      Browser.
+    </li>
+  </ul>
+
+  <p>
+    Wir verkaufen keinen Schmuck und ändern keine Ringgrößen. Dafür wende dich bitte an das
+    Geschäft, in dem du den Ring gekauft hast.
+  </p>
+</DocLayout>

@@ -1,0 +1,30 @@
+---
+import DocLayout from '../layouts/DocLayout.astro';
+import ContactLine from '../components/ContactLine.astro';
+import OperatorAddress from '../components/OperatorAddress.astro';
+import { SITE } from '../config/site';
+---
+
+<DocLayout
+  title="Impressum"
+  description={`Impressum von ${SITE.name} (${SITE.domain}): Anbieter, Anschrift und Kontakt.`}
+  crumb="Impressum"
+>
+  <h2>Angaben gemäß § 5 DDG</h2>
+  <OperatorAddress />
+
+  <h2>Kontakt</h2>
+  <p>
+    E-Mail: <ContactLine />
+  </p>
+
+  <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+  <OperatorAddress />
+
+  <h2>Hinweis zu den Inhalten</h2>
+  <p>
+    Die Größenangaben auf dieser Seite dienen nur der Orientierung. Vergleiche vor dem Kauf das Maß
+    in Millimetern mit der Größentabelle des jeweiligen Shops. Für Inhalte externer Seiten, auf die
+    wir verlinken, sind deren Betreiber verantwortlich.
+  </p>
+</DocLayout>

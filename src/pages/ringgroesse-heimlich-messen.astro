@@ -1,0 +1,86 @@
+---
+import DocLayout from '../layouts/DocLayout.astro';
+import FaqList from '../components/FaqList.astro';
+import ToolCta from '../components/ToolCta.astro';
+import { absolute, faqPage, type Faq } from '../lib/seo';
+
+const title = 'Ringgröße heimlich herausfinden: für den Verlobungsring';
+const description =
+  'Du planst einen Antrag oder eine Überraschung? So findest du die Ringgröße heraus, ohne dass jemand etwas merkt, vom sichersten Weg bis zur Notlösung.';
+
+const faqs: Faq[] = [
+  {
+    q: 'Kann ich einen Ring von einem anderen Finger nehmen?',
+    a: 'Nur als Notlösung. Jeder Finger hat seine eigene Größe, und der Ringfinger hat meist eine andere Größe als Mittel- oder Zeigefinger. Ein Ring vom selben Finger, und möglichst von derselben Hand, ergibt die richtige Größe.',
+  },
+  {
+    q: 'Was, wenn die Größe nicht passt?',
+    a: 'Frag vor dem Kauf, ob der Juwelier den Ring nachträglich anpasst oder umtauscht und was das kostet. Viele Juweliere ändern Gold- und Silberringe um ein bis zwei Größen. Nimm im Zweifel die größere Größe und ein schmales Modell, das sich leichter anpassen lässt. Edelstahl, Titan und Wolfram lassen sich meist nicht ändern.',
+  },
+  {
+    q: 'Welche Hand, welcher Finger?',
+    a: 'Der Verlobungsring wird meist am Ringfinger getragen. In Deutschland und Österreich tragen viele ihn links und den Ehering später rechts, in der Schweiz kommt auch der Ehering an die linke Hand. Ein Ring, den die Person schon an diesem Finger trägt, ist das beste Maß.',
+  },
+];
+---
+
+<DocLayout
+  title={title}
+  heading="Ringgröße heimlich herausfinden"
+  description={description}
+  schema={[faqPage(absolute('/ringgroesse-heimlich-messen'), faqs)]}
+>
+  <h2>1. Einen Ring vom selben Finger ausleihen</h2>
+  <p>
+    Das ist der Weg mit der besten Trefferquote. Nimm einen Ring, den die Person an dem Finger
+    trägt, an dem der neue sitzen soll, am besten an derselben Hand. Mach vorher ein Foto vom
+    Schmuckkästchen oder der Stelle, an der er liegt, damit du ihn genau so zurücklegen kannst.
+  </p>
+  <p>
+    Mit dem Ring in der Hand misst du den Innendurchmesser mit dem{' '}
+    <a href="/#messen">Ringgrößenmesser</a>: Bildschirm mit einer Karte kalibrieren, Ring auf den
+    Kreis legen, anpassen. Das dauert weniger als eine Minute, und der Ring liegt wieder an seinem
+    Platz, bevor es jemand merkt.
+  </p>
+
+  <h2>2. Keine Zeit zum Messen? Den Ring abzeichnen</h2>
+  <p>
+    Leg den Ring auf ein Blatt Papier und fahr die Innenseite mit einem gut gespitzten Bleistift
+    nach und halte den Stift dabei senkrecht. Miss später den Durchmesser des gezeichneten Kreises
+    mit einem Lineal, genau durch die Mitte. Weil der Bleistiftstrich eine eigene Breite hat, ist
+    das ungenauer als das Messen am Ring, aber eine gute Orientierung.
+  </p>
+
+  <h2>3. Einen Abdruck in Seife oder Knete machen</h2>
+  <p>
+    Drück den Ring flach in ein Stück Seife oder Knete, ohne ihn zu drehen, und miss den Innenkreis
+    des Abdrucks später in Ruhe. Das hilft, wenn du den Ring nicht mitnehmen kannst. Der Abdruck
+    kann sich aber verziehen: Nimm ihn als Bestätigung, nicht als einziges Maß.
+  </p>
+
+  <h2>4. Freunde und Familie fragen</h2>
+  <p>
+    Gute Freunde oder die Familie kennen die Größe vielleicht oder helfen dir, sie herauszufinden,
+    etwa bei einem gemeinsamen Bummel, bei dem Ringe anprobiert werden.
+  </p>
+
+  <h2>Wenn nichts davon klappt</h2>
+  <ul>
+    <li>Wähl ein schmales Modell, das sich später leichter anpassen lässt.</li>
+    <li>Zwischen zwei Größen? Nimm die größere: Enger machen geht leichter als weiter.</li>
+    <li>Kauf bei einem Juwelier, der den Ring nachträglich anpasst oder umtauscht.</li>
+    <li>Meide Edelstahl, Titan und Wolfram, die sich meist nicht ändern lassen.</li>
+    <li>
+      Prüf die Tabelle des Shops: Manche nennen den Durchmesser statt des Umfangs. Mehr dazu im
+      Ratgeber „<a href="/durchmesser-oder-umfang">Durchmesser oder Umfang?</a>“.
+    </li>
+  </ul>
+
+  <ToolCta
+    title="Ring ausgeliehen?"
+    text="Miss ihn jetzt auf dem Bildschirm, in weniger als einer Minute, und leg ihn zurück, bevor es jemand merkt."
+  />
+
+  <h2>Häufige Fragen</h2>
+  <FaqList faqs={faqs} />
+</DocLayout>

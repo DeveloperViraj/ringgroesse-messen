@@ -1,0 +1,105 @@
+---
+import DocLayout from '../layouts/DocLayout.astro';
+import FaqList from '../components/FaqList.astro';
+import RingSizer from '../components/RingSizer.astro';
+import { absolute, faqPage, webApplication, type Faq } from '../lib/seo';
+
+const title = 'Ringgröße ohne Ring messen: mit Papierstreifen und Lineal';
+const description =
+  'Miss deinen Fingerumfang mit einem Papierstreifen, gib die Länge ein und sieh sofort deine Ringgröße, mit Durchmesser und US-Größe. Kostenlos, ohne Anmeldung.';
+
+const faqs: Faq[] = [
+  {
+    q: 'Wie genau ist die Messung am Finger?',
+    a: 'So genau wie deine Messung. Liegt der Streifen eng, aber ohne Druck an und misst du am Abend, trifft das Ergebnis meist die Größe beim Juwelier. Wenn du einen passenden Ring hast, ist das Ausmessen des Rings auf dem Bildschirm noch genauer.',
+  },
+  {
+    q: 'Kann ich die Ringgröße mit einem Maßband messen?',
+    a: 'Ja, mit einem weichen Schneidermaßband geht es auch. Leg es eng, aber ohne Zug um den Finger und lies den Umfang in Millimetern ab. Viele Maßbänder sind aber zu breit und zu steif für einen Finger. Ein schmaler Papierstreifen liegt besser an.',
+  },
+  {
+    q: 'Warum nicht einfach die Fingerbreite auf dem Bildschirm messen?',
+    a: 'Weil ein Finger nicht rund ist und sich platt drückt, wenn er auf dem Glas liegt. Die Breite von oben verrät den Umfang nicht zuverlässig. Den Umfang mit einem Papierstreifen zu messen ist viel verlässlicher.',
+  },
+  {
+    q: 'Welchen Umfang hat Ringgröße 54?',
+    a: '54 mm, also 5,4 cm. In Deutschland ist die Ringgröße genau der Umfang in Millimetern.',
+  },
+];
+---
+
+<DocLayout
+  title={title}
+  heading="Ringgröße ohne Ring messen"
+  description={description}
+  schema={[
+    webApplication({
+      url: absolute('/ringgroesse-ohne-ring-messen'),
+      name: 'Fingerumfang in Ringgröße umrechnen',
+      description,
+    }),
+    faqPage(absolute('/ringgroesse-ohne-ring-messen'), faqs),
+  ]}
+  wide
+>
+  <div slot="tool">
+    <RingSizer initialMethod="finger" />
+  </div>
+
+  <h2>So misst du den Finger zu Hause</h2>
+  <ol>
+    <li>Schneide einen Papierstreifen von etwa 1 cm Breite und 10 cm Länge zu.</li>
+    <li>
+      Wickle ihn um den unteren Teil des Fingers, an dem der Ring sitzen soll: eng anliegend, aber
+      ohne zu drücken. Der Streifen soll überall auf der Haut aufliegen, ohne Falten.
+    </li>
+    <li>Markiere mit einem Stift die Stelle, an der das Ende auf das Papier trifft.</li>
+    <li>Prüf, ob der Streifen, an der Markierung geschlossen, über das Fingergelenk passt.</li>
+    <li>
+      Leg den Streifen an ein Lineal und miss vom Anfang bis zur Markierung. Diese Länge gibst du
+      oben ein.
+    </li>
+  </ol>
+
+  <h2>Fehler, die die Größe verfälschen</h2>
+  <ul>
+    <li>
+      <strong>Ein Faden statt Papier.</strong> Fäden dehnen sich und schneiden ein. Fest gezogen
+      ergeben sie einen zu kleinen Wert, und der Ring wird zu eng.
+    </li>
+    <li>
+      <strong>Morgens oder bei Kälte messen.</strong> Dann sind die Finger dünner. Miss am Abend mit
+      normal warmen Händen, und nicht direkt nach dem Sport, wenn die Finger angeschwollen sind.
+    </li>
+    <li>
+      <strong>Das Gelenk vergessen.</strong> Ist es deutlich dicker als der Fingeransatz, miss
+      beides und nimm den Wert am Gelenk, sonst geht der Ring nicht darüber.
+    </li>
+    <li>
+      <strong>Den falschen Finger messen.</strong> Jeder Finger hat seine eigene Größe, und an der
+      Hand, die du mehr benutzt, sind die Finger oft etwas dicker.
+    </li>
+  </ul>
+  <p>
+    Miss am besten dreimal an verschiedenen Tagen und nimm den größten Wert. Bei breiten Ringen ab
+    etwa 6 mm plane eine Größe mehr ein.
+  </p>
+
+  <h2>Vom Fingerumfang zur Ringgröße</h2>
+  <p>
+    Hier musst du nicht rechnen: In Deutschland und Österreich ist die Ringgröße der Umfang in
+    Millimetern. 5,2 cm sind Größe 52, 5,6 cm sind Größe 56, 6,1 cm sind Größe 61. Die{' '}
+    <a href="/ringgroessentabelle">Ringgrößentabelle</a> zeigt zu jeder Größe den Durchmesser und
+    die US-Größe. Nennt ein Shop eine Zahl um 17, meint er wahrscheinlich den Durchmesser. Mehr dazu
+    im Ratgeber „<a href="/durchmesser-oder-umfang">Durchmesser oder Umfang?</a>“.
+  </p>
+
+  <h2>Lieber mit Vorlage?</h2>
+  <p>
+    Das <a href="/ringmassband-zum-ausdrucken">Ringmaßband zum Ausdrucken</a> hat eine fertige
+    Skala: ausschneiden, um den Finger legen, Größe ablesen.
+  </p>
+
+  <h2>Häufige Fragen</h2>
+  <FaqList faqs={faqs} />
+</DocLayout>

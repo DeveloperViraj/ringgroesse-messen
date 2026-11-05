@@ -1,0 +1,170 @@
+---
+import DocLayout from '../layouts/DocLayout.astro';
+import FaqList from '../components/FaqList.astro';
+import SizeTable from '../components/SizeTable.astro';
+import ToolCta from '../components/ToolCta.astro';
+import { formatCm, formatMm, formatMm2 } from '../lib/format';
+import { absolute, faqPage, type Faq } from '../lib/seo';
+import {
+  circumferenceFromDiameter,
+  circumferenceFromItalian,
+  SIZE_MAX,
+  SIZE_MIN,
+  sizeTable,
+} from '../lib/sizes';
+
+const title = 'Ringgrößentabelle: Umfang, Durchmesser, US-Größe (44 bis 74)';
+const description =
+  'Die komplette Ringgrößentabelle von 44 bis 74: Innenumfang und Innendurchmesser in mm, dazu US-, UK- und italienische Größen, mit Rechner für den Fingerumfang.';
+
+// Answers come from the size engine, so they always match the table.
+const bySize = new Map(sizeTable().map((row) => [row.size, row]));
+const answer = (size: number): Faq => {
+  const row = bySize.get(size)!;
+  return {
+    q: `Ringgröße ${size}: Welchen Durchmesser hat sie?`,
+    a: `Ringgröße ${size} hat einen Innenumfang von ${size} mm (${formatCm(size)} cm) und einen Innendurchmesser von ${formatMm2(row.diameterMm)} mm. In den USA entspricht das Größe ${row.us}, in Italien und Spanien Größe ${row.it}.`,
+  };
+};
+
+const faqs: Faq[] = [
+  answer(52),
+  answer(54),
+  answer(56),
+  answer(60),
+  {
+    q: 'Ringgröße 17: Welche Größe ist das?',
+    a: `Das hängt davon ab, was der Shop meint. Ist 17 der Innendurchmesser in mm, hat der Ring ${formatMm(circumferenceFromDiameter(17))} mm Umfang, also etwa Größe ${Math.round(circumferenceFromDiameter(17))}. Ist es eine italienische oder ältere Schweizer Größe, entspricht sie Größe ${circumferenceFromItalian(17)}. Ein Blick in die Größentabelle des Shops klärt es.`,
+  },
+  {
+    q: 'Wie rechne ich meinen Fingerumfang in die Ringgröße um?',
+    a: 'Gar nicht: Der Fingerumfang in Millimetern ist schon die Ringgröße. 5,4 cm sind 54 mm, also Größe 54. Hast du den Innendurchmesser eines Rings gemessen, multipliziere ihn mit 3,1416 (π), um den Umfang zu bekommen.',
+  },
+];
+---
+
+<DocLayout
+  title={title}
+  heading="Ringgrößentabelle"
+  description={description}
+  schema={[faqPage(absolute('/ringgroessentabelle'), faqs)]}
+  wide
+>
+  <div slot="tool" class="lookup" data-lookup>
+    <label class="block min-w-0">
+      <span class="mb-1.5 block text-sm font-semibold text-ink-2">
+        Fingerumfang in cm oder mm? Hier eingeben
+      </span>
+      <input
+        type="text"
+        inputmode="decimal"
+        autocomplete="off"
+        class="field"
+        placeholder="z. B. 5,4"
+        data-lookup-input
+      />
+    </label>
+    <p class="lookup-out" data-lookup-out aria-live="polite">
+      Hier erscheint deine Größe. Einen Ring misst du am besten mit dem{' '}
+      <a href="/#messen">Ringgrößenmesser auf dem Bildschirm</a>.
+    </p>
+  </div>
+
+  <p>
+    Die Regel hinter der Tabelle ist kurz:{' '}
+    <strong>Die deutsche Ringgröße ist der Innenumfang in Millimetern.</strong> So zählen Juweliere
+    in Deutschland und Österreich, so steht es in der internationalen Norm ISO 8653, und auch
+    Frankreich nutzt dieselben Zahlen. Den Innendurchmesser bekommst du, wenn du den Umfang durch π
+    (3,1416) teilst.
+  </p>
+  <p>
+    Die letzte Spalte zeigt die Größe für Italien und Spanien, die nach „Umfang minus 40“ zählen.
+    Auch manche Schweizer Juweliere nutzen diese ältere Skala. Mehr dazu im Ratgeber „
+    <a href="/durchmesser-oder-umfang">Durchmesser oder Umfang?</a>“.
+  </p>
+
+  <h2>
+    Vollständige Tabelle: Größe {SIZE_MIN} bis {SIZE_MAX}
+  </h2>
+  <SizeTable
+    from={SIZE_MIN}
+    to={SIZE_MAX}
+    uk
+    italian
+    caption={`Ringgrößen ${SIZE_MIN} bis ${SIZE_MAX}: Umfang, Durchmesser, USA, UK und Italien`}
+  />
+  <p class="text-sm">
+    USA: ganze und halbe Größen nach der Regel 0,032 Zoll Durchmesser pro Größe. UK: Buchstaben nach
+    der britischen Norm BS 6820, auf halbe Buchstaben gerundet; britische Tabellen weichen um einige
+    Zehntelmillimeter voneinander ab, daher das Zeichen ≈. Italien, Spanien und ältere Schweizer
+    Skala: Umfang minus 40.
+  </p>
+
+  <h2>So nutzt du die Tabelle</h2>
+  <ul>
+    <li>
+      <strong>Du hast einen passenden Ring?</strong> Miss den Innendurchmesser von Kante zu Kante,
+      genau durch die Mitte, und such den nächstliegenden Wert in der Spalte „Innendurchmesser“. Der{' '}
+      <a href="/#messen">Ringgrößenmesser auf dem Bildschirm</a> schafft das auf 0,1 mm genau.
+    </li>
+    <li>
+      <strong>Du hast den Finger mit einem Papierstreifen gemessen?</strong> Die Länge in mm ist
+      direkt deine Größe. Oder gib sie oben ein.
+    </li>
+    <li>
+      <strong>Du bestellst im Ausland?</strong> Schau in die Spalte „USA“ oder „UK“, oder nimm den{' '}
+      <a href="/ringgroesse-umrechnen">Ringgrößen-Umrechner</a>.
+    </li>
+  </ul>
+
+  <ToolCta />
+
+  <h2>Häufige Fragen</h2>
+  <FaqList faqs={faqs} />
+</DocLayout>
+
+<script>
+  import { formatMm, parseDecimal } from '../lib/format';
+  import { isPlausibleCircumference, sizeFromCircumference } from '../lib/sizes';
+
+  const box = document.querySelector<HTMLElement>('[data-lookup]');
+  const input = box?.querySelector<HTMLInputElement>('[data-lookup-input]');
+  const out = box?.querySelector<HTMLElement>('[data-lookup-out]');
+  if (box && input && out) {
+    const initial = out.innerHTML;
+    input.addEventListener('input', () => {
+      const value = parseDecimal(input.value);
+      if (!input.value.trim()) {
+        out.innerHTML = initial;
+        return;
+      }
+      // People type centimetres (5,4) or millimetres (54); both are accepted.
+      const mm = value < 10 ? value * 10 : value;
+      if (Number.isNaN(value) || !isPlausibleCircumference(mm)) {
+        out.textContent = 'Gib den Fingerumfang ein, zum Beispiel 5,4 (cm) oder 54 (mm).';
+        return;
+      }
+      const size = sizeFromCircumference(mm);
+      const between = size.de.between
+        ? ` Du liegst zwischen ${size.de.between[0]} und ${size.de.between[1]}: im Zweifel die größere.`
+        : '';
+      out.textContent = `${formatMm(mm)} mm Umfang ist Größe ${size.de.size} (${formatMm(size.diameterMm)} mm Durchmesser).${between}`;
+    });
+  }
+</script>
+
+<style>
+  .lookup {
+    padding: 1.25rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .lookup-out {
+    margin-top: 0.75rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-ink);
+  }
+</style>

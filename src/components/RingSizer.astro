@@ -1,0 +1,962 @@
+---
+/**
+ * The ring sizer. Three ways in (a ring on a calibrated screen, a paper strip round the finger, or a
+ * number already known) and one result. Only the on-screen ring needs calibration.
+ *
+ * Markup only; behaviour lives in src/scripts/ring-sizer.ts. Everything works without storage:
+ * calibration is remembered when localStorage is available and simply asked for again when not.
+ */
+import { Icon } from 'astro-icon/components';
+import SupportLink from './SupportLink.astro';
+
+interface Props {
+  /** The method selected when the page opens. */
+  initialMethod?: 'ring' | 'finger' | 'typed';
+}
+
+const { initialMethod = 'ring' } = Astro.props;
+---
+
+<section
+  id="messen"
+  class="sizer"
+  data-sizer
+  data-initial-method={initialMethod}
+  aria-label="Ringgröße messen"
+>
+  <fieldset class="min-w-0">
+    <legend class="mb-2 text-sm font-semibold text-ink-2">Wie möchtest du messen?</legend>
+    <div class="seg">
+      <label>
+        <input type="radio" name="method" value="ring" checked={initialMethod === 'ring'} />
+        <Icon name="lucide:gem" class="seg-icon" aria-hidden="true" />
+        Mit Ring
+      </label>
+      <label>
+        <input type="radio" name="method" value="finger" checked={initialMethod === 'finger'} />
+        <Icon name="lucide:hand" class="seg-icon" aria-hidden="true" />
+        Am Finger
+      </label>
+      <label>
+        <input type="radio" name="method" value="typed" checked={initialMethod === 'typed'} />
+        <Icon name="lucide:keyboard" class="seg-icon" aria-hidden="true" />
+        Eingeben
+      </label>
+    </div>
+  </fieldset>
+
+  {/* Step 1 of the ring method: calibrate the screen. */}
+  <div class="panel" data-panel="calibrate">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">
+        1
+      </span>
+      <h2 class="step-title">Bildschirm kalibrieren</h2>
+    </div>
+    <p class="step-text">
+      Leg einen Gegenstand mit genormter Größe auf den Bildschirm und pass die Zeichnung an, bis sie
+      genau übereinstimmt. Das musst du auf diesem Gerät nur einmal machen.
+    </p>
+    <p class="stale-note" data-stale-note hidden>
+      <Icon name="lucide:info" class="size-4 shrink-0" aria-hidden="true" />
+      <span>
+        Zoom oder Bildschirm haben sich seit der letzten Kalibrierung geändert. Bitte kalibriere
+        neu, das dauert 20 Sekunden.
+      </span>
+    </p>
+    <p class="stale-note" data-desktop-note hidden>
+      <Icon name="lucide:info" class="size-4 shrink-0" aria-hidden="true" />
+      <span>
+        Dein Browser zeigt die Desktop-Ansicht der Seite, die alles verkleinert. Das Messen klappt
+        trotzdem, aber einfacher geht es, wenn du die Desktop-Ansicht im Browsermenü ausschaltest
+        (oft „Desktop-Website“ oder „Desktopversion“).
+      </span>
+    </p>
+
+    <fieldset class="mt-4 min-w-0">
+      <legend class="sr-only">Gegenstand zum Kalibrieren</legend>
+      <div class="seg">
+        <label>
+          <input type="radio" name="cal-method" value="card" checked />
+          <Icon name="lucide:credit-card" class="seg-icon" aria-hidden="true" />
+          Karte
+        </label>
+        <label>
+          <input type="radio" name="cal-method" value="coin" />
+          <Icon name="lucide:coins" class="seg-icon" aria-hidden="true" />
+          1-€-Münze
+        </label>
+        <label>
+          <input type="radio" name="cal-method" value="ruler" />
+          <Icon name="lucide:ruler" class="seg-icon" aria-hidden="true" />
+          Lineal
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="stage stage-bleed" data-cal-stage>
+      {/* Corner-anchored: the card's top-left corner sits in the black L, and the drawing grows
+           right and down until the two coloured lines meet the card's other edges. */}
+      <div class="cal-card" data-cal-shape="card" aria-hidden="true">
+        <span class="cal-card-body"></span>
+        {/* A faint card, drawn in millimetres, so it is obvious what goes here. It turns with
+             the outline when the card stands upright. */}
+        <span class="cal-card-art">
+          <svg viewBox="0 0 85.6 53.98">
+            <rect class="art-chip" x="8.5" y="17" width="11" height="8.5" rx="1.6"></rect>
+            <path
+              class="art-chip-lines"
+              d="M8.5 21.25h11M14 17v8.5M11.3 17v2.7M16.7 17v2.7M11.3 22.8v2.7M16.7 22.8v2.7"
+            ></path>
+            <path
+              class="art-waves"
+              d="M23.6 18.9a3.4 3.4 0 0 1 0 4.7M25.8 17.5a5.6 5.6 0 0 1 0 7.5M28 16.1a7.8 7.8 0 0 1 0 10.3"
+            ></path>
+            <text class="art-number" x="8.5" y="36">
+              0000 0000 0000 0000
+            </text>
+            <text class="art-holder" x="8.5" y="46.5">
+              MAX MUSTERMANN
+            </text>
+            <text class="art-holder" x="62" y="46.5">
+              12/30
+            </text>
+          </svg>
+        </span>
+        <span class="cal-anchor cal-anchor-top"></span>
+        <span class="cal-anchor cal-anchor-left"></span>
+        <span class="cal-edge cal-edge-right"></span>
+        <span class="cal-edge cal-edge-bottom"></span>
+        <span class="cal-label cal-label-corner">Kartenecke hier</span>
+        <span class="cal-label cal-label-edges">Linien an die Kartenkanten</span>
+      </div>
+      <div class="cal-coin" data-cal-shape="coin" hidden aria-hidden="true"></div>
+      <div class="cal-ruler-wrap" data-cal-shape="ruler" hidden aria-hidden="true">
+        <svg class="cal-ruler" data-cal-ruler></svg>
+      </div>
+    </div>
+
+    <div class="slider-row">
+      <button type="button" class="step-btn" data-cal-step="-1" aria-label="Zeichnung verkleinern">
+        <Icon name="lucide:minus" class="size-5" aria-hidden="true" />
+      </button>
+      <input
+        type="range"
+        class="range"
+        data-cal-range
+        min="2.5"
+        max="12"
+        step="0.001"
+        value="6"
+        aria-label="Größe der Zeichnung auf dem Bildschirm"
+      />
+      <button type="button" class="step-btn" data-cal-step="1" aria-label="Zeichnung vergrößern">
+        <Icon name="lucide:plus" class="size-5" aria-hidden="true" />
+      </button>
+    </div>
+    <p class="step-text" data-cal-hint="card-upright">
+      Leg das Handy <strong>flach auf den Tisch</strong> und leg eine Bankkarte{' '}
+      <strong>im Hochformat</strong> auf die Zeichnung, mit der oberen Ecke genau im schwarzen
+      Winkel. Pass dann die Größe an, bis die zwei farbigen Linien die rechte und die untere Kante
+      der Karte berühren. Schau senkrecht von oben, nicht schräg.
+    </p>
+    <p class="step-text" data-cal-hint="card-landscape" hidden>
+      Leg eine Bankkarte <strong>im Querformat</strong> an den Bildschirm, mit der oberen Ecke genau
+      im schwarzen Winkel. Pass dann die Größe an, bis die zwei farbigen Linien die rechte und die
+      untere Kante der Karte berühren.
+    </p>
+    <p class="step-text" data-cal-hint="coin" hidden>
+      Leg das Handy flach auf den Tisch und eine <strong>1-Euro-Münze</strong> auf den Kreis. Pass
+      die Größe an, bis der Kreis genauso groß ist wie die Münze, ohne dass ein Rand übersteht. Eine
+      1-Franken-Münze ist fast gleich groß und geht auch. Münzen sind praktisch, aber klein: Mit
+      einer Karte wird die Messung genauer.
+    </p>
+    <p class="step-text" data-cal-hint="ruler" hidden>
+      Leg ein Lineal mit der Null am ersten Strich an und pass die Größe an, bis die Zentimeter
+      übereinstimmen.
+    </p>
+    <p class="drag-tip">
+      Tipp: Wisch mit dem Finger über die Zeichnung nach links oder rechts, oder nutz − und +.
+    </p>
+    <p class="stale-note" data-cal-limit hidden>
+      <Icon name="lucide:info" class="size-4 shrink-0" aria-hidden="true" />
+      <span>
+        Größer passt die Zeichnung nicht auf diesen Bildschirm. Ist die Karte immer noch größer,
+        nimm die 1-Euro-Münze oder das Lineal.
+      </span>
+    </p>
+    <p class="zoom-note" data-zoom-note hidden>
+      <Icon name="lucide:zoom-in" class="size-4 shrink-0" aria-hidden="true" />
+      <span>
+        Die Seite ist gezoomt. Zieh sie mit zwei Fingern zusammen, bis sie wieder normal groß ist.
+      </span>
+    </p>
+    <button type="button" class="btn btn-solid mt-4 w-full sm:w-auto" data-cal-done>
+      <Icon name="lucide:check" class="size-5" aria-hidden="true" />
+      Fertig, passt genau
+    </button>
+    <p class="field-msg" data-cal-msg aria-live="polite"></p>
+  </div>
+
+  {/* Step 2 of the ring method: match the circle to the ring. */}
+  <div class="panel" data-panel="ring" hidden>
+    <div class="cal-status">
+      <Icon name="lucide:circle-check" class="size-4 shrink-0 text-positive" aria-hidden="true" />
+      <span data-cal-summary>Bildschirm kalibriert.</span>
+      <button type="button" class="link-btn" data-recalibrate>
+        Neu kalibrieren
+      </button>
+    </div>
+    <div class="step-head mt-4">
+      <span class="step-num" aria-hidden="true">
+        2
+      </span>
+      <h2 class="step-title">Ring auf den Kreis legen</h2>
+    </div>
+    <p class="step-text">
+      Leg einen Ring, der dir passt, flach auf den Kreis. Pass die Größe an, bis der goldene Kreis
+      das Loch im Ring genau ausfüllt: kein Spalt an der <strong>Innenkante</strong> und kein
+      Kreisrand unter dem Metall.
+    </p>
+
+    <div class="stage stage-ring" data-ring-stage>
+      <div class="ring-target" data-ring-circle aria-hidden="true">
+        <span class="ring-cross"></span>
+      </div>
+    </div>
+
+    <div class="slider-row">
+      <button type="button" class="step-btn" data-ring-step="-1" aria-label="0,1 mm kleiner">
+        <Icon name="lucide:minus" class="size-5" aria-hidden="true" />
+      </button>
+      <input
+        type="range"
+        class="range"
+        data-ring-range
+        min="12"
+        max="25"
+        step="0.1"
+        value="17.2"
+        aria-label="Innendurchmesser des Rings"
+      />
+      <button type="button" class="step-btn" data-ring-step="1" aria-label="0,1 mm größer">
+        <Icon name="lucide:plus" class="size-5" aria-hidden="true" />
+      </button>
+    </div>
+    <p class="live-readout num" data-ring-live aria-hidden="true"></p>
+    <p class="zoom-note" data-zoom-note hidden>
+      <Icon name="lucide:zoom-in" class="size-4 shrink-0" aria-hidden="true" />
+      <span>Die Seite ist gezoomt. Setz den Zoom zurück, sonst stimmt die Messung nicht.</span>
+    </p>
+
+    <details class="check-box" data-check-box>
+      <summary>Kalibrierung mit einem Lineal prüfen</summary>
+      <p class="mt-2 text-sm text-ink-2">
+        Dieser Balken muss auf einem Lineal genau <strong data-check-label>3 cm</strong> lang sein.
+        Wenn nicht, kalibriere neu.
+      </p>
+      <div class="check-bar" data-check-bar aria-hidden="true"></div>
+    </details>
+  </div>
+
+  {/* Finger method: a paper strip and a ruler; no calibration needed. */}
+  <div class="panel" data-panel="finger" hidden>
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">
+        1
+      </span>
+      <h2 class="step-title">Fingerumfang messen</h2>
+    </div>
+    <ol class="finger-steps">
+      <li>
+        Schneide einen Papierstreifen von etwa 1 cm Breite zu. Papier ist besser als Faden: Es dehnt
+        sich nicht.
+      </li>
+      <li>
+        Wickle ihn um den unteren Teil des Fingers, an dem der Ring sitzen soll: eng anliegend, aber
+        ohne zu drücken.
+      </li>
+      <li>
+        Markiere mit einem Stift, wo das Ende auf das Papier trifft, und prüf, ob der Streifen über
+        das Fingergelenk geht.
+      </li>
+      <li>Leg den Streifen an ein Lineal und miss vom Anfang bis zur Markierung.</li>
+    </ol>
+    <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,14rem)_auto] sm:items-end">
+      <label class="block min-w-0">
+        <span class="mb-1.5 block text-sm font-semibold text-ink-2">Länge des Streifens</span>
+        <input
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
+          class="field"
+          placeholder="z. B. 5,4"
+          data-finger-input
+        />
+      </label>
+      <fieldset class="min-w-0">
+        <legend class="sr-only">Einheit</legend>
+        <div class="seg">
+          <label>
+            <input type="radio" name="finger-unit" value="cm" checked /> cm
+          </label>
+          <label>
+            <input type="radio" name="finger-unit" value="mm" /> mm
+          </label>
+        </div>
+      </fieldset>
+    </div>
+    <p class="field-msg" data-finger-msg aria-live="polite"></p>
+  </div>
+
+  {/* Typed method: a diameter or circumference from anywhere (a jeweller, a product page). */}
+  <div class="panel" data-panel="typed" hidden>
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">
+        1
+      </span>
+      <h2 class="step-title">Maß eingeben, das du schon hast</h2>
+    </div>
+    <fieldset class="mt-3 min-w-0">
+      <legend class="sr-only">Welches Maß ist es?</legend>
+      <div class="seg">
+        <label>
+          <input type="radio" name="typed-kind" value="diameter" checked /> Durchmesser
+        </label>
+        <label>
+          <input type="radio" name="typed-kind" value="circumference" /> Umfang
+        </label>
+      </div>
+    </fieldset>
+    <label class="mt-3 block max-w-56">
+      <span class="mb-1.5 block text-sm font-semibold text-ink-2">Maß in mm</span>
+      <input
+        type="text"
+        inputmode="decimal"
+        autocomplete="off"
+        class="field"
+        placeholder="z. B. 17,2"
+        data-typed-input
+      />
+    </label>
+    <p class="field-msg" data-typed-msg aria-live="polite"></p>
+  </div>
+
+  {/* The result, shared by every method. */}
+  <div class="result" data-result hidden>
+    <p class="eyebrow">Deine Ringgröße</p>
+    <p class="size-line">
+      <span class="size-word">Größe</span>
+      <span class="size-figure num" data-r-size>
+        54
+      </span>
+    </p>
+    <p class="between-note" data-r-between hidden></p>
+    <p class="out-note" data-r-out hidden></p>
+
+    <dl class="metrics">
+      <div>
+        <dt>Innendurchmesser</dt>
+        <dd class="num" data-r-diameter></dd>
+      </div>
+      <div>
+        <dt>Innenumfang</dt>
+        <dd class="num">
+          <span data-r-circumference></span>
+          <span class="metric-sub" data-r-circumference-cm></span>
+        </dd>
+      </div>
+    </dl>
+
+    <h3 class="result-sub">Dieselbe Größe im Ausland</h3>
+    <dl class="intl">
+      <div>
+        <dt>USA und Kanada</dt>
+        <dd class="num" data-r-us></dd>
+      </div>
+      <div>
+        <dt>UK und Australien</dt>
+        <dd class="num" data-r-uk></dd>
+      </div>
+      <div>
+        <dt>Italien und Spanien</dt>
+        <dd class="num" data-r-it></dd>
+      </div>
+      <div>
+        <dt>Frankreich</dt>
+        <dd class="num" data-r-fr></dd>
+      </div>
+    </dl>
+
+    <div class="warn-box">
+      <p class="flex gap-2 font-semibold text-ink">
+        <Icon
+          name="lucide:triangle-alert"
+          class="mt-0.5 size-4 shrink-0 text-warn-ink"
+          aria-hidden="true"
+        />
+        Vor dem Kauf: Welche Zahl meint der Shop?
+      </p>
+      <p class="mt-1.5 text-sm text-ink-2">
+        Juweliere in Deutschland und Österreich nennen den Innenumfang in mm: Deine Größe ist{' '}
+        <strong class="text-ink" data-r-de-again>
+          54
+        </strong>
+        . Manche Shops, vor allem auf Marktplätzen, geben stattdessen den Durchmesser an. Dort heißt
+        derselbe Ring{' '}
+        <strong class="text-ink" data-r-diameter-short>
+          17,2
+        </strong>
+        . Und in der Schweiz zählen manche Juweliere „Umfang minus 40“: Dort ist es Größe{' '}
+        <strong class="text-ink" data-r-ch>
+          14
+        </strong>
+        . <a href="/durchmesser-oder-umfang">Durchmesser oder Umfang? So erkennst du es</a>
+      </p>
+    </div>
+
+    <ul class="tips">
+      <li>
+        Zwischen zwei Größen? Nimm die größere. Einen Ring enger machen ist leichter als weiter.
+      </li>
+      <li>Breite Ringe (ab etwa 6 mm) sitzen enger: Plane eher eine Größe mehr ein.</li>
+      <li>
+        Gibt es den Ring nur in geraden Größen (52, 54, 56)? Dann im Zweifel die nächstgrößere.
+      </li>
+      <li>
+        Miss am Abend, mit normal warmen Händen. Morgens und bei Kälte sind die Finger dünner.
+      </li>
+    </ul>
+
+    <div class="mt-5 flex flex-wrap gap-2">
+      <button type="button" class="btn btn-ghost btn-sm" data-copy-link>
+        <Icon name="lucide:link" class="size-4" aria-hidden="true" />
+        <span data-copy-label>Link zum Ergebnis kopieren</span>
+      </button>
+      <button type="button" class="btn btn-ghost btn-sm" data-restart>
+        <Icon name="lucide:rotate-ccw" class="size-4" aria-hidden="true" />
+        Neu messen
+      </button>
+    </div>
+    <p class="mt-4 text-sm text-ink-2 print:hidden">
+      Hat es geholfen? <SupportLink variant="inline" />
+    </p>
+  </div>
+</section>
+
+<script>
+  import { initRingSizer } from '../scripts/ring-sizer';
+
+  const root = document.querySelector<HTMLElement>('[data-sizer]');
+  if (root) initRingSizer(root);
+</script>
+
+<style>
+  .sizer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-md);
+  }
+
+  @media (min-width: 640px) {
+    .sizer {
+      padding: 1.5rem;
+    }
+  }
+
+  .panel[hidden],
+  .result[hidden] {
+    display: none;
+  }
+
+  .step-head {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  .step-num {
+    display: inline-flex;
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-pill);
+    background: var(--color-gold-soft);
+    color: var(--color-gold-ink);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .step-title {
+    font-size: var(--text-2xl);
+    line-height: var(--text-2xl--line-height);
+  }
+
+  .step-text {
+    margin-top: 0.5rem;
+    color: var(--color-ink-2);
+  }
+
+  .step-text strong {
+    color: var(--color-ink);
+  }
+
+  /*
+   * The measuring stage. Shapes are sized in CSS px from the calibration, never in rem, so text
+   * scaling cannot change them. Overflow is clipped: a card wider than the phone is expected.
+   */
+  .stage {
+    position: relative;
+    /* Flex, not grid: a card wider than the stage then spills equally off both sides. */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 15rem;
+    margin-top: 1rem;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--color-sunken);
+    border: 1px solid var(--color-line);
+    touch-action: pan-y;
+  }
+
+  .stage-ring {
+    min-height: 13.5rem;
+  }
+
+  /*
+   * Phones: the calibration stage runs edge to edge. Inside the card's padding an iPhone has about
+   * 53 mm across, less than the 54 mm of a card standing upright; the full screen has 62-75 mm.
+   */
+  @media (max-width: 639px) {
+    .stage-bleed {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      border-radius: 0;
+      border-inline: 0;
+    }
+  }
+
+  /* Placed by the script (left/top/size); the corner stays put while the size changes. */
+  .cal-card {
+    position: absolute;
+  }
+
+  .cal-card-body {
+    position: absolute;
+    inset: 0;
+    background: color-mix(in oklch, var(--color-gold) 16%, transparent);
+    border: 1px dashed var(--color-gold-strong);
+  }
+
+  /*
+   * The faint card drawing, always laid out as a card lying flat: the script sets --card-w to the
+   * long side and --card-h to the short side. When the outline stands upright it turns a quarter.
+   */
+  .cal-card-art {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--card-w);
+    height: var(--card-h);
+    transform: translate(-50%, -50%);
+    color: var(--color-ink);
+    pointer-events: none;
+  }
+
+  .cal-card[data-orientation='upright'] .cal-card-art {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  .cal-card-art svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .art-chip {
+    fill: var(--color-gold);
+    opacity: 0.5;
+  }
+
+  .art-chip-lines,
+  .art-waves {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 0.45;
+    stroke-linecap: round;
+    opacity: 0.3;
+  }
+
+  .art-chip-lines {
+    stroke-width: 0.3;
+  }
+
+  .art-number {
+    fill: currentColor;
+    opacity: 0.28;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    font-size: 4.2px;
+    letter-spacing: 0.35px;
+  }
+
+  .art-holder {
+    fill: currentColor;
+    opacity: 0.26;
+    font-size: 2.5px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+
+  /* The black L hugging the corner from outside: where the physical card's corner goes. */
+  .cal-anchor {
+    position: absolute;
+    background: var(--color-ink);
+  }
+
+  .cal-anchor-top {
+    top: -4px;
+    left: -4px;
+    width: 45%;
+    height: 4px;
+  }
+
+  .cal-anchor-left {
+    top: -4px;
+    left: -4px;
+    width: 4px;
+    height: 30%;
+  }
+
+  /*
+   * The two edges being matched. They run past the card at both ends, so a stub stays visible
+   * beside the physical card once it covers the drawing.
+   */
+  .cal-edge {
+    position: absolute;
+    z-index: 1;
+  }
+
+  .cal-edge-right {
+    top: -14px;
+    bottom: -30px;
+    right: -1px;
+    border-left: 2px solid var(--color-accent);
+  }
+
+  /* The stub past the right edge stays short: its width is reserved in CARD_FIT_EXTRA. */
+  .cal-edge-bottom {
+    left: -6px;
+    right: -6px;
+    bottom: -1px;
+    border-top: 2px solid var(--color-accent);
+  }
+
+  .cal-label {
+    position: absolute;
+    padding: 0 0.375rem;
+    border-radius: var(--radius-xs);
+    font-size: 0.6875rem;
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.125rem;
+    white-space: nowrap;
+  }
+
+  .cal-label-corner {
+    top: 0.5rem;
+    left: 0.5rem;
+    background: var(--color-ink);
+    color: var(--color-canvas);
+  }
+
+  .cal-label-edges {
+    right: 0.5rem;
+    bottom: 0.5rem;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .drag-tip {
+    margin-top: 0.5rem;
+    font-size: var(--text-sm);
+    color: var(--color-ink-3);
+  }
+
+  .seg-icon {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+  }
+
+  @media (max-width: 419px) {
+    .seg-icon {
+      display: none;
+    }
+  }
+
+  .cal-coin,
+  .ring-target {
+    position: relative;
+    flex: none;
+    border-radius: 50%;
+    background: color-mix(in oklch, var(--color-gold) 38%, transparent);
+    box-shadow: inset 0 0 0 1.5px var(--color-gold-strong);
+  }
+
+  .ring-cross::before,
+  .ring-cross::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: var(--color-gold-strong);
+    opacity: 0.7;
+    transform: translate(-50%, -50%);
+  }
+
+  .ring-cross::before {
+    width: 14px;
+    height: 1px;
+  }
+
+  .ring-cross::after {
+    width: 1px;
+    height: 14px;
+  }
+
+  .cal-ruler-wrap {
+    position: absolute;
+    inset: 0;
+  }
+
+  .cal-ruler-wrap[hidden] {
+    display: none;
+  }
+
+  .cal-ruler {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    overflow: visible;
+    color: var(--color-ink);
+  }
+
+  .slider-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .live-readout {
+    margin-top: 0.25rem;
+    text-align: center;
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-ink);
+  }
+
+  .cal-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem 0.5rem;
+    font-size: var(--text-sm);
+    color: var(--color-ink-2);
+  }
+
+  .link-btn {
+    color: var(--color-accent-ink);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  .stale-note,
+  .zoom-note {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    margin-top: 0.75rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-warn-soft);
+    border: 1px solid var(--color-warn-line);
+    color: var(--color-warn-ink);
+    font-size: var(--text-sm);
+  }
+
+  .stale-note[hidden],
+  .zoom-note[hidden] {
+    display: none;
+  }
+
+  .stale-note :global(svg),
+  .zoom-note :global(svg) {
+    margin-top: 0.2rem;
+  }
+
+  .check-box {
+    margin-top: 1rem;
+    font-size: var(--text-sm);
+  }
+
+  .check-box summary {
+    cursor: pointer;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-accent-ink);
+  }
+
+  .check-bar {
+    height: 10px;
+    margin-top: 0.5rem;
+    border-radius: 2px;
+    background: var(--color-ink);
+  }
+
+  .finger-steps {
+    margin-top: 0.75rem;
+    padding-left: 1.25rem;
+    list-style: decimal;
+    color: var(--color-ink-2);
+  }
+
+  .finger-steps li + li {
+    margin-top: 0.375rem;
+  }
+
+  .field-msg {
+    min-height: 1.375rem;
+    margin-top: 0.5rem;
+    font-size: var(--text-sm);
+    color: var(--color-danger);
+  }
+
+  .result {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .size-line {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+    font-family: var(--font-display);
+  }
+
+  .size-word {
+    font-size: var(--text-3xl);
+    color: var(--color-ink-2);
+  }
+
+  .size-figure {
+    font-size: var(--text-figure);
+    line-height: var(--text-figure--line-height);
+    letter-spacing: var(--text-figure--letter-spacing);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-ink);
+  }
+
+  .between-note,
+  .out-note {
+    margin-top: 0.5rem;
+    color: var(--color-ink-2);
+  }
+
+  .between-note[hidden],
+  .out-note[hidden] {
+    display: none;
+  }
+
+  .metrics,
+  .intl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .intl {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .metrics > div,
+  .intl > div {
+    min-width: 0;
+    padding: 0.75rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-sunken);
+  }
+
+  .metrics dt,
+  .intl dt {
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+    color: var(--color-ink-3);
+  }
+
+  .metrics dd {
+    margin-top: 0.125rem;
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-ink);
+  }
+
+  .metric-sub {
+    display: block;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-ink-3);
+  }
+
+  .intl dd {
+    margin-top: 0.125rem;
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-ink);
+  }
+
+  .result-sub {
+    margin-top: 1.5rem;
+    font-size: var(--text-lg);
+    line-height: var(--text-lg--line-height);
+  }
+
+  .warn-box a {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .warn-box {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    background: var(--color-warn-soft);
+    border: 1px solid var(--color-warn-line);
+  }
+
+  .tips {
+    margin-top: 1.25rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+    font-size: var(--text-sm);
+    color: var(--color-ink-2);
+  }
+
+  .tips li + li {
+    margin-top: 0.375rem;
+  }
+</style>

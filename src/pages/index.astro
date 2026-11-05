@@ -1,0 +1,203 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FaqList from '../components/FaqList.astro';
+import RingSizer from '../components/RingSizer.astro';
+import SizeTable from '../components/SizeTable.astro';
+import { SITE } from '../config/site';
+import { formatMm } from '../lib/format';
+import { absolute, faqPage, webApplication, type Faq } from '../lib/seo';
+import { circumferenceFromDiameter, circumferenceFromItalian } from '../lib/sizes';
+
+const title = 'Ringgröße messen online: kostenlos mit dem Handy';
+const description =
+  'Miss deine Ringgröße direkt auf dem Handy: mit Bankkarte oder 1-Euro-Münze kalibrieren, Ring auflegen, Größe ablesen. Kostenlos, ohne App, mit Durchmesser in mm.';
+
+// "Ringgröße 17": the same number means two different rings depending on the shop.
+const as17Diameter = Math.round(circumferenceFromDiameter(17));
+const as17Italian = circumferenceFromItalian(17);
+
+const faqs: Faq[] = [
+  {
+    q: 'Ist das Messen auf dem Handy-Bildschirm genau?',
+    a: 'Ja, wenn der Bildschirm kalibriert ist. Kein Browser kennt die echte Größe seines Bildschirms, deshalb gleichst du die Zeichnung einmal mit einer Bankkarte oder einer 1-Euro-Münze ab. Danach ist jeder Millimeter auf dem Bildschirm ein echter Millimeter. Einen passenden Ring auszumessen ist meist genauer, als den Finger zu messen.',
+  },
+  {
+    q: 'Welche Karte kann ich zum Kalibrieren nehmen?',
+    a: 'Jede Karte im Scheckkartenformat: Girocard oder Bankomatkarte, Kredit- oder Debitkarte, Krankenversichertenkarte oder e-card, Personalausweis oder Kartenführerschein. Sie folgen alle der Norm ISO/IEC 7810 ID-1 und messen 85,60 × 53,98 mm. Alternativ geht eine 1-Euro-Münze (23,25 mm), eine 1-Franken-Münze (23,20 mm) oder ein Lineal.',
+  },
+  {
+    q: 'Ringgröße 17 oder 54: Was ist der Unterschied?',
+    a: `In Deutschland und Österreich ist die Ringgröße der Innenumfang in Millimetern, zum Beispiel 54. Manche Shops nennen stattdessen den Innendurchmesser, dann heißt derselbe Ring etwa 17,2. Vorsicht bei einer glatten 17: Als Durchmesser ist das Größe ${as17Diameter}, als italienische oder ältere Schweizer Größe aber ${as17Italian}.`,
+  },
+  {
+    q: 'Wie messe ich meine Ringgröße ohne Ring?',
+    a: 'Wähl „Am Finger“: Wickle einen Papierstreifen um den unteren Teil des Fingers, markiere die Stelle, an der er sich überlappt, und miss die Länge mit einem Lineal. Papier ist besser als ein Faden, weil es sich nicht dehnt. Gib die Länge ein, und die Größe erscheint sofort.',
+  },
+  {
+    q: 'Gibt es eine Ringgrößen-Schablone zum Ausdrucken?',
+    a: 'Ja. Das Ringmaßband zum Ausdrucken enthält Kreise für die Größen 48 bis 70, ein Maßband für den Finger sowie einen Kartenumriss und ein Lineal, mit denen du prüfst, ob der Ausdruck die Originalgröße hat. Ein kostenloses PDF in A4.',
+  },
+  {
+    q: 'Funktioniert das auch am Computer?',
+    a: 'Ja. Halte die Karte oder die Münze zum Kalibrieren an den Monitor, oder nimm die Methode mit dem Papierstreifen. Am Handy ist es meist bequemer, weil du den Ring direkt auf den Bildschirm legen kannst.',
+  },
+  {
+    q: 'Brauche ich eine App?',
+    a: 'Nein. Der Ringgrößenmesser läuft im Browser, ohne Download und ohne Konto. Wenn du ihn öfter brauchst, kannst du ihn wie eine App auf den Startbildschirm legen.',
+  },
+  {
+    q: 'Speichert ihr meine Maße?',
+    a: 'Nein. Die Größe wird auf deinem Gerät berechnet und nirgendwohin gesendet. Nur die Kalibrierung bleibt in deinem Browser gespeichert, damit du sie beim nächsten Mal nicht wiederholen musst.',
+  },
+];
+
+const schema = [
+  webApplication({
+    url: absolute('/'),
+    name: 'Ringgröße online messen',
+    description,
+  }),
+  faqPage(absolute('/'), faqs),
+];
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <div class="mx-auto max-w-3xl px-4 pt-8 sm:pt-12">
+    <p class="eyebrow">Kostenlos · ohne Anmeldung · ohne App</p>
+    <h1 class="mt-2 text-4xl sm:text-5xl">Ringgröße messen</h1>
+    <p class="mt-3 text-lg text-ink-2">
+      Miss deine Ringgröße direkt auf dem Handy-Bildschirm: mit einer Bankkarte oder 1-Euro-Münze
+      kalibrieren, einen Ring auf den Kreis legen und die Größe sofort ablesen.
+    </p>
+
+    <div class="mt-6">
+      <RingSizer />
+    </div>
+
+    <article class="prose-pt mt-14">
+      <h2>So funktioniert der Ringgrößenmesser</h2>
+      <p>
+        Ein Ringgrößenmesser auf dem Bildschirm stimmt nur, wenn er weiß, wie viele Pixel dein
+        Bildschirm pro Millimeter hat, und das ist bei jedem Gerät anders. Deshalb beginnt alles mit
+        der Kalibrierung:
+      </p>
+      <ol>
+        <li>
+          <strong>Kalibrieren.</strong> Du legst einen Gegenstand mit genormter Größe an den
+          Bildschirm (eine Bankkarte, eine 1-Euro-Münze oder ein Lineal) und passt die Zeichnung an,
+          bis sie übereinstimmt. Das Ergebnis bleibt auf deinem Gerät gespeichert.
+        </li>
+        <li>
+          <strong>Messen.</strong> Leg einen Ring, der dir passt, flach auf den Kreis und pass den
+          Kreis an, bis sein Rand genau an der Innenkante des Rings liegt. Kein Ring zur Hand? Dann
+          miss den Finger mit einem Papierstreifen.
+        </li>
+        <li>
+          <strong>Ablesen.</strong> Du siehst die deutsche Ringgröße, Innendurchmesser und
+          Innenumfang in Millimetern sowie die Größe in den USA, in Großbritannien und in Italien.
+        </li>
+      </ol>
+      <p>
+        Änderst du den Zoom im Browser oder wechselst du den Bildschirm, bemerkt das Tool die
+        Änderung und bittet dich, neu zu kalibrieren, weil die alte Einstellung dann nicht mehr
+        stimmt. Lieber auf Papier? Dann nimm das{' '}
+        <a href="/ringmassband-zum-ausdrucken">Ringmaßband zum Ausdrucken</a>. Ihr sucht Trauringe?
+        Mit dem <a href="/trauringe-groesse-messen">Trauring-Tool</a> messt ihr beide und habt die
+        zwei Größen in einem Link.
+      </p>
+
+      <h2>Wie genau ist das Messen mit dem Handy?</h2>
+      <p>
+        Genauer, als viele denken, aber nur mit sauberer Kalibrierung. Zwei Ringgrößen liegen gerade
+        einmal 0,32 mm im Durchmesser auseinander. Das Tool arbeitet deshalb in Schritten von 0,1 mm
+        und zeigt dir, wenn du genau zwischen zwei Größen liegst.
+      </p>
+      <ul>
+        <li>
+          <strong>Karte vor Münze.</strong> Eine Bankkarte ist um ein Vielfaches größer als eine
+          Münze. Kleine Abweichungen beim Anlegen fallen dadurch weniger ins Gewicht.
+        </li>
+        <li>
+          <strong>Von oben schauen.</strong> Wer schräg auf den Bildschirm blickt, sieht Kanten
+          verschoben. Leg das Handy flach hin und schau senkrecht darauf.
+        </li>
+        <li>
+          <strong>Zur Kontrolle das Lineal.</strong> Nach dem Kalibrieren zeigt das Tool einen
+          Balken von 3 oder 5 cm. Stimmt er auf dem Lineal, stimmt auch die Messung.
+        </li>
+      </ul>
+
+      <h2>Welche Ringgröße habe ich? Die Größe ist der Innenumfang</h2>
+      <p>
+        In Deutschland und Österreich gilt eine einfache Regel:{' '}
+        <strong>Die Ringgröße ist der Innenumfang des Rings in Millimetern.</strong> Ein Ring mit 54
+        mm Innenumfang hat Größe 54. Dieselbe Zählweise steht in der internationalen Norm ISO 8653,
+        und auch Frankreich nutzt sie.
+      </p>
+      <p>
+        Verwirrend wird es, weil manche Shops den Innendurchmesser angeben. Größe 54 hat einen
+        Durchmesser von {formatMm(54 / Math.PI)} mm, und so wird aus „54“ schnell eine „17“. In der
+        Schweiz zählen außerdem einige Juweliere nach der älteren Skala „Umfang minus 40“, dort
+        heißt derselbe Ring 14. Wie du erkennst, welche Zahl ein Shop meint, steht im Ratgeber „
+        <a href="/durchmesser-oder-umfang">Durchmesser oder Umfang?</a>“.
+      </p>
+
+      <h2>Ringgrößentabelle: Umfang und Durchmesser</h2>
+      <p>
+        Die gängigsten Größen auf einen Blick. Die{' '}
+        <a href="/ringgroessentabelle">vollständige Ringgrößentabelle</a> reicht von 44 bis 74 und
+        enthält auch britische und italienische Größen.
+      </p>
+      <SizeTable caption="Ringgrößen 48 bis 68: Innenumfang, Innendurchmesser und US-Größe" />
+
+      <h2>Ringgröße messen ohne App</h2>
+      <p>
+        Für das Tool musst du nichts installieren und kein Konto anlegen. Es läuft in jedem
+        aktuellen Browser auf Android, iPhone und Computer, und deine Maße verlassen dein Gerät
+        nicht. Wenn du es wie eine App griffbereit haben möchtest, kannst du es auf den
+        Startbildschirm legen. Wie das geht, steht unter{' '}
+        <a href="/ringgroesse-app">Ringgrößen-App</a>.
+      </p>
+
+      <h2>Tipps für die richtige Größe</h2>
+      <ul>
+        <li>
+          <strong>Miss am Abend</strong> und mit normal warmen Händen. Morgens, bei Kälte und direkt
+          nach dem Sport täuscht die Messung.
+        </li>
+        <li>
+          <strong>Papier statt Faden.</strong> Ein Faden dehnt sich und schneidet ein. Fest gezogen
+          ergibt er einen zu kleinen Wert.
+        </li>
+        <li>
+          <strong>Denk an das Fingergelenk.</strong> Der Ring muss darüber passen. Ist das Gelenk
+          deutlich dicker als der Fingeransatz, miss beides und nimm das Maß am Gelenk.
+        </li>
+        <li>
+          <strong>Breite Ringe sitzen enger.</strong> Ab etwa 6 mm Breite lohnt es sich, eine Nummer
+          größer zu probieren.
+        </li>
+        <li>
+          <strong>Zwischen zwei Größen?</strong> Nimm die größere. Ringe aus Edelstahl, Titan oder
+          Wolfram lassen sich später meist nicht ändern.
+        </li>
+        <li>
+          <strong>Miss den richtigen Finger.</strong> Jeder Finger hat seine eigene Größe, und an
+          der Hand, die du mehr benutzt, sind die Finger oft etwas dicker.
+        </li>
+      </ul>
+      <p>
+        Alle Methoden im Vergleich, Schritt für Schritt, findest du unter{' '}
+        <a href="/ringgroesse-bestimmen">Ringgröße bestimmen</a>.
+      </p>
+
+      <h2>Häufige Fragen</h2>
+      <FaqList faqs={faqs} />
+
+      <p class="mt-10 text-sm text-ink-3">
+        {SITE.name} ist ein unabhängiges Projekt: Wir verkaufen keinen Schmuck und gehören zu keinem
+        Juwelier.
+      </p>
+    </article>
+  </div>
+</BaseLayout>

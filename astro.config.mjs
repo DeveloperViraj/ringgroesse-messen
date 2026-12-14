@@ -69,7 +69,8 @@ export default defineConfig({
   integrations: [
     icon(),
     sitemap({
-      filter: (page) => !/\/(404|500)$/.test(page),
+      // Impressum and Datenschutz are noindex (they carry the operator's address), so not listed.
+      filter: (page) => !/\/(404|500|impressum|datenschutz)$/.test(page),
     }),
   ],
   vite: {

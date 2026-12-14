@@ -15,6 +15,7 @@ interface Props {
   description: string;
   /** Breadcrumb name for this page, when the H1 is too long for the trail. */
   crumb?: string;
+  /** Set on the pages with the operator's home address, which need not turn up in searches. */
   noindex?: boolean;
   schema?: readonly JsonLdNode[];
   /** Pages that hold a tool use the full width; reading pages stay narrow. */

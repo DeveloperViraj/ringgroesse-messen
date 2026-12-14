@@ -19,12 +19,16 @@ export const SITE = {
   /**
    * The person responsible for the site, for the Impressum (§ 5 DDG) and the privacy policy. German
    * law wants a real name and a postal address where letters arrive; a PO box does not count.
-   * Filled in by the owner before launch: a Cloudflare build refuses to publish while it is empty.
+   * Confirmed by the owner on 14 Dec 2026. A Cloudflare build refuses to publish while it is empty.
    */
   operator: {
-    name: '',
+    name: 'Viraj Jadhav',
     /** Street and number, postcode and city, ending with "Indien". */
-    addressLines: [] as readonly string[],
+    addressLines: [
+      'Plot No. 4, Ashirwad Colony, Transport Nagar',
+      'Pune, Maharashtra 411044',
+      'Indien',
+    ] as readonly string[],
   },
   /**
    * Google Search Console's HTML-tag verification code (the content="..." value). Empty because the

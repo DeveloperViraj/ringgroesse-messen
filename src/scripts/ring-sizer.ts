@@ -486,6 +486,8 @@ export function initRingSizer(root: HTMLElement): void {
     current = measurement();
     result.hidden = current === null;
     // Lets the page around the sizer react, e.g. the Trauringe page saving a size per person.
+    // The attribute is for scripts that start later: a shared link gives a result before they listen.
+    root.dataset.circumference = current === null ? '' : String(current);
     root.dispatchEvent(new CustomEvent<number | null>('sizer:result', { detail: current }));
     if (current === null) return;
     renderResult(sizeFromCircumference(current));
